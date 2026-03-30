@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IFVG Academy — Master the Market</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --miami: #0BCEFD;
+    --miami-dark: #0899BA;
+    --miami-glow: rgba(11,206,253,0.25);
+    --black: #060810;
+    --surface: #0C1020;
+    --surface2: #111827;
+    --border: rgba(11,206,253,0.15);
+    --text: #E8EDF5;
+    --muted: #6B7A99;
+    --white: #ffffff;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--miami);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--miami);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: all 0.15s ease;
+    opacity: 0.5;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--miami); border-radius: 4px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 60px;
+    background: linear-gradient(to bottom, rgba(6,8,16,0.95), transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--miami); }
+  .nav-links { display: flex; gap: 36px; align-items: center; }
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--miami); }
+  .btn-nav {
+    background: var(--miami);
+    color: var(--black) !important;
+    padding: 10px 24px;
+    border-radius: 2px;
+    font-weight: 700 !important;
+    transition: box-shadow 0.3s, transform 0.2s !important;
+  }
+  .btn-nav:hover {
+    box-shadow: 0 0 24px var(--miami-glow);
+    transform: translateY(-1px);
+    color: var(--black) !important;
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    padding: 120px 60px 80px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 40%, rgba(11,206,253,0.08) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 50% at 20% 80%, rgba(11,206,253,0.05) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(11,206,253,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(11,206,253,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+  }
+
+  /* Animated chart lines */
+  .chart-lines {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 45%;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 780px;
+    text-align: left;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--miami);
+    border: 1px solid var(--border);
+    padding: 7px 16px;
+    border-radius: 2px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--miami);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity:1; transform: scale(1); }
+    50% { opacity:0.3; transform: scale(0.7); }
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 10vw, 130px);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    color: var(--white);
+    animation: fadeUp 0.8s 0.1s ease both;
+    margin-bottom: 8px;
+  }
+  h1 .accent { color: var(--miami); }
+  h1 .outline {
+    -webkit-text-stroke: 1.5px var(--white);
+    color: transparent;
+  }
+  .hero-sub {
+    font-size: 17px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 480px;
+    margin: 28px 0 44px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-sub strong { color: var(--text); }
+
+  .hero-cta {
+    display: flex; gap: 16px; align-items: center;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--miami);
+    color: var(--black);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px; letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 16px 36px;
+    border-radius: 2px;
+    text-decoration: none;
+    border: none; cursor: none;
+    transition: box-shadow 0.3s, transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(255,255,255,0.12);
+    transform: translateX(-100%);
+    transition: transform 0.4s;
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary:hover {
+    box-shadow: 0 0 40px rgba(11,206,253,0.5);
+    transform: translateY(-2px);
+  }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px; letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: none;
+    transition: color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--miami); }
+  .btn-ghost svg { transition: transform 0.3s; }
+  .btn-ghost:hover svg { transform: translateX(4px); }
+
+  .hero-stats {
+    position: absolute; right: 60px; top: 50%;
+    transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 24px;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .stat-card {
+    background: rgba(12,16,32,0.8);
+    border: 1px solid var(--border);
+    padding: 20px 28px;
+    border-radius: 4px;
+    backdrop-filter: blur(12px);
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--miami);
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    color: var(--miami);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 11px; letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(30px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+
+  /* TICKER */
+  .ticker-bar {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+    overflow: hidden;
+  }
+  .ticker-track {
+    display: flex; gap: 60px;
+    animation: ticker 30s linear infinite;
+    width: max-content;
+  }
+  .ticker-item {
+    display: flex; align-items: center; gap: 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .ticker-sym { color: var(--muted); }
+  .ticker-price { color: var(--text); font-weight: 700; }
+  .ticker-up { color: #00D897; }
+  .ticker-down { color: #FF4B6E; }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTION TITLES */
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--miami);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 5vw, 72px);
+    line-height: 1;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+
+  /* ABOUT / MODEL */
+  #model {
+    padding: 120px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+  }
+  #model::before {
+    content: 'IFVG';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 300px;
+    color: rgba(11,206,253,0.025);
+    right: -20px; top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    letter-spacing: -10px;
+  }
+  .model-desc {
+    font-size: 16px; line-height: 1.9;
+    color: var(--muted);
+    margin: 24px 0 40px;
+  }
+  .model-desc strong { color: var(--text); }
+
+  .feature-list { display: flex; flex-direction: column; gap: 16px; }
+  .feature-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: rgba(12,16,32,0.5);
+    transition: border-color 0.3s, background 0.3s;
+    cursor: none;
+  }
+  .feature-item:hover {
+    border-color: var(--miami);
+    background: rgba(11,206,253,0.04);
+  }
+  .feature-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: rgba(11,206,253,0.12);
+    border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--miami);
+    font-size: 18px;
+  }
+  .feature-title {
+    font-weight: 600; font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .feature-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* CHART VISUAL */
+  .chart-visual {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 30px;
+    overflow: hidden;
+  }
+  .chart-visual::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--miami), transparent);
+  }
+  .chart-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 24px;
+  }
+  .chart-pair {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 2px;
+  }
+  .chart-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    background: rgba(0,216,151,0.15);
+    color: #00D897;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  /* Candle chart */
+  .candles {
+    display: flex; align-items: flex-end;
+    gap: 6px; height: 180px;
+    margin-bottom: 16px;
+  }
+  .candle-wrap {
+    display: flex; flex-direction: column;
+    align-items: center; flex: 1;
+    height: 100%;
+    justify-content: flex-end;
+    position: relative;
+  }
+  .wick {
+    width: 1.5px;
+    background: currentColor;
+    position: absolute;
+  }
+  .candle-body {
+    width: 100%;
+    border-radius: 1px;
+    min-height: 3px;
+    position: relative;
+    z-index: 1;
+  }
+  .bull { color: #00D897; }
+  .bear { color: #FF4B6E; }
+  .bull .candle-body { background: #00D897; }
+  .bear .candle-body { background: #FF4B6E; }
+
+  /* IFVG zone overlay */
+  .ifvg-zone {
+    position: absolute;
+    background: rgba(11,206,253,0.12);
+    border-top: 1px dashed var(--miami);
+    border-bottom: 1px dashed var(--miami);
+    left: 40%;
+    right: 5%;
+    top: 20%;
+    height: 30%;
+    pointer-events: none;
+  }
+  .ifvg-label {
+    position: absolute;
+    right: 6%;
+    top: 22%;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--miami);
+    letter-spacing: 1px;
+  }
+
+  .chart-annotation {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-align: center;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+
+  /* COURSES */
+  #courses {
+    padding: 120px 60px;
+    background: var(--surface);
+    position: relative;
+  }
+  #courses::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--miami), transparent);
+  }
+  .courses-header {
+    text-align: center; margin-bottom: 64px;
+  }
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .course-card {
+    background: var(--black);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    cursor: none;
+    position: relative;
+  }
+  .course-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--miami);
+    box-shadow: 0 20px 60px rgba(11,206,253,0.12);
+  }
+  .course-thumb {
+    height: 180px;
+    position: relative;
+    overflow: hidden;
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .course-thumb-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(11,206,253,0.08), transparent 60%);
+  }
+  .play-btn {
+    width: 52px; height: 52px;
+    background: var(--miami);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 1;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .course-card:hover .play-btn {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(11,206,253,0.6);
+  }
+  .play-btn svg { margin-left: 3px; }
+
+  .course-level {
+    position: absolute; top: 12px; left: 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    z-index: 2;
+  }
+  .level-beginner { background: rgba(11,206,253,0.2); color: var(--miami); }
+  .level-intermediate { background: rgba(255,165,0,0.2); color: orange; }
+  .level-advanced { background: rgba(255,75,110,0.2); color: #FF4B6E; }
+
+  .locked-overlay {
+    position: absolute; inset: 0;
+    background: rgba(6,8,16,0.75);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 3;
+    backdrop-filter: blur(2px);
+  }
+  .lock-icon {
+    font-size: 28px; opacity: 0.7;
+  }
+
+  .course-body { padding: 24px; }
+  .course-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; color: var(--miami);
+    letter-spacing: 2px; margin-bottom: 8px;
+  }
+  .course-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .course-desc {
+    font-size: 13px; color: var(--muted);
+    line-height: 1.6; margin-bottom: 20px;
+  }
+  .course-meta {
+    display: flex; align-items: center; gap: 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+  .course-meta span { display: flex; align-items: center; gap: 5px; }
+
+  /* LOGIN MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(6,8,16,0.92);
+    backdrop-filter: blur(16px);
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.4s;
+  }
+  .modal-overlay.active {
+    opacity: 1; pointer-events: all;
+  }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 440px;
+    padding: 48px;
+    position: relative;
+    transform: translateY(30px);
+    transition: transform 0.4s;
+  }
+  .modal-overlay.active .modal {
+    transform: translateY(0);
+  }
+  .modal::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--miami), transparent);
+  }
+  .modal-close {
+    position: absolute; top: 20px; right: 20px;
+    background: none; border: none;
+    color: var(--muted); font-size: 20px;
+    cursor: none;
+    transition: color 0.3s;
+  }
+  .modal-close:hover { color: var(--miami); }
+  .modal-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px; letter-spacing: 3px;
+    margin-bottom: 8px;
+    color: var(--white);
+  }
+  .modal-logo span { color: var(--miami); }
+  .modal-sub {
+    font-size: 13px; color: var(--muted);
+    margin-bottom: 36px;
+  }
+  .modal-tabs {
+    display: flex; gap: 0;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    flex: 1;
+    background: none; border: none;
+    padding: 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .tab-btn.active {
+    color: var(--miami);
+    border-bottom-color: var(--miami);
+  }
+  .form-group { margin-bottom: 20px; }
+  .form-label {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .form-input {
+    width: 100%;
+    background: var(--black);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 13px 16px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .form-input:focus {
+    border-color: var(--miami);
+    box-shadow: 0 0 0 3px rgba(11,206,253,0.1);
+  }
+  .form-input::placeholder { color: var(--muted); }
+  .btn-submit {
+    width: 100%;
+    background: var(--miami);
+    color: var(--black);
+    border: none;
+    padding: 15px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px; letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    border-radius: 3px;
+    cursor: none;
+    margin-top: 8px;
+    transition: box-shadow 0.3s, transform 0.2s;
+  }
+  .btn-submit:hover {
+    box-shadow: 0 0 30px rgba(11,206,253,0.5);
+    transform: translateY(-1px);
+  }
+  .modal-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .modal-footer a {
+    color: var(--miami);
+    text-decoration: none;
+    cursor: none;
+  }
+  .form-tab { display: none; }
+  .form-tab.active { display: block; }
+
+  /* DASHBOARD (post-login) */
+  #dashboard {
+    display: none;
+    padding: 120px 60px 80px;
+    min-height: 100vh;
+  }
+  #dashboard.active { display: block; }
+  .dash-welcome {
+    margin-bottom: 48px;
+  }
+  .dash-welcome h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    letter-spacing: 2px;
+  }
+  .dash-welcome h2 span { color: var(--miami); }
+  .dash-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+  .dash-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px;
+    position: relative; overflow: hidden;
+  }
+  .dash-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--miami);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .dash-card:hover::before { transform: scaleX(1); }
+  .dash-card-icon { font-size: 28px; margin-bottom: 12px; }
+  .dash-card-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px; color: var(--miami);
+    line-height: 1;
+  }
+  .dash-card-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .video-section h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px; letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+    gap: 20px;
+  }
+  .video-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: none;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .video-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--miami);
+  }
+  .video-thumb {
+    height: 150px;
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .video-thumb-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(11,206,253,0.1), transparent);
+  }
+  .video-play {
+    width: 42px; height: 42px;
+    background: var(--miami);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1; position: relative;
+  }
+  .video-body { padding: 16px; }
+  .video-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; color: var(--miami);
+    letter-spacing: 2px; margin-bottom: 6px;
+  }
+  .video-title {
+    font-weight: 600; font-size: 14px;
+    line-height: 1.4; margin-bottom: 8px;
+  }
+  .video-duration {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; color: var(--muted);
+  }
+  .progress-bar {
+    height: 2px; background: var(--border);
+    margin-top: 10px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--miami);
+    border-radius: 2px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .footer-brand .nav-logo { display: inline-block; margin-bottom: 12px; }
+  .footer-desc { font-size: 13px; color: var(--muted); line-height: 1.7; max-width: 280px; }
+  .footer-col h4 {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--miami);
+    margin-bottom: 20px;
+  }
+  .footer-col a {
+    display: block;
+    font-size: 13px; color: var(--muted);
+    text-decoration: none; cursor: none;
+    margin-bottom: 10px;
+    transition: color 0.3s;
+  }
+  .footer-col a:hover { color: var(--text); }
+  .footer-bottom {
+    grid-column: 1/-1;
+    border-top: 1px solid var(--border);
+    padding-top: 28px;
+    display: flex; justify-content: space-between;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .footer-bottom span { color: var(--miami); }
+
+  /* SCROLL ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1; transform: none;
+  }
+
+  /* VIDEO MODAL */
+  .video-modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(6,8,16,0.97);
+    z-index: 2000;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .video-modal-overlay.active {
+    opacity: 1; pointer-events: all;
+  }
+  .video-modal-box {
+    width: 800px; max-width: 90vw;
+    position: relative;
+  }
+  .video-modal-player {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    position: relative; overflow: hidden;
+  }
+  .video-modal-player::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(11,206,253,0.05), transparent);
+  }
+  .vmp-icon {
+    font-size: 60px;
+    color: var(--miami);
+    opacity: 0.3;
+  }
+  .video-modal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; letter-spacing: 2px;
+    margin-bottom: 8px;
+    color: var(--white);
+  }
+  .video-modal-close {
+    position: absolute; top: -40px; right: 0;
+    background: none; border: none;
+    color: var(--muted); font-size: 22px;
+    cursor: none;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    #hero { padding: 100px 24px 60px; }
+    .hero-stats { display: none; }
+    #model { grid-template-columns: 1fr; padding: 80px 24px; }
+    #courses { padding: 80px 24px; }
+    .courses-grid { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; padding: 40px 24px; gap: 32px; }
+    #dashboard { padding: 100px 24px 60px; }
+    .dash-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">IFVG<span>.</span>ACADEMY</a>
+  <div class="nav-links">
+    <a href="#model">The Model</a>
+    <a href="#courses">Courses</a>
+    <a href="#" onclick="openModal()">Login</a>
+    <a href="#" class="btn-nav" onclick="openModal(); return false;">Start Learning</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <!-- Animated SVG chart -->
+  <svg class="chart-lines" viewBox="0 0 1440 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0BCEFD" stop-opacity="0.3"/>
+        <stop offset="100%" stop-color="#0BCEFD" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="M0,220 L80,200 L160,215 L200,180 L240,190 L300,140 L360,155 L400,100 L440,120 L480,95 L520,110 L580,65 L620,80 L660,50 L700,70 L740,40 L800,55 L860,30 L920,45 L960,20 L1000,35 L1060,15 L1100,28 L1160,10 L1200,22 L1280,5 L1360,18 L1440,8 L1440,300 L0,300 Z" fill="url(#lineGrad)" opacity="0.5"/>
+    <path d="M0,220 L80,200 L160,215 L200,180 L240,190 L300,140 L360,155 L400,100 L440,120 L480,95 L520,110 L580,65 L620,80 L660,50 L700,70 L740,40 L800,55 L860,30 L920,45 L960,20 L1000,35 L1060,15 L1100,28 L1160,10 L1200,22 L1280,5 L1360,18 L1440,8" fill="none" stroke="#0BCEFD" stroke-width="2" opacity="0.6">
+      <animate attributeName="stroke-dashoffset" from="3000" to="0" dur="4s" fill="freeze"/>
+      <animate attributeName="d" attributeType="XML"
+        from="M0,250 L80,250 L160,250 L200,250 L240,250 L300,250 L360,250 L400,250 L440,250 L480,250 L520,250 L580,250 L620,250 L660,250 L700,250 L740,250 L800,250 L860,250 L920,250 L960,250 L1000,250 L1060,250 L1100,250 L1160,250 L1200,250 L1280,250 L1360,250 L1440,250"
+        to="M0,220 L80,200 L160,215 L200,180 L240,190 L300,140 L360,155 L400,100 L440,120 L480,95 L520,110 L580,65 L620,80 L660,50 L700,70 L740,40 L800,55 L860,30 L920,45 L960,20 L1000,35 L1060,15 L1100,28 L1160,10 L1200,22 L1280,5 L1360,18 L1440,8"
+        dur="2.5s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
+    </path>
+    <!-- IFVG zone -->
+    <rect x="560" y="40" width="200" height="80" fill="rgba(11,206,253,0.08)" stroke="#0BCEFD" stroke-width="1" stroke-dasharray="5,4"/>
+    <text x="660" y="35" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="#0BCEFD" letter-spacing="2">IFVG</text>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-tag">ICT Inner Circle — IFVG Model</div>
+    <h1>
+      MASTER<br>
+      THE <span class="accent">IFVG</span><br>
+      <span class="outline">MODEL</span>
+    </h1>
+    <p class="hero-sub">
+      Learn to identify <strong>Inverse Fair Value Gaps</strong> with precision.
+      Structured video courses for traders who are serious about understanding
+      price delivery and smart money concepts.
+    </p>
+    <div class="hero-cta">
+      <a href="#" class="btn-primary" onclick="openModal(); return false;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Start Free Today
+      </a>
+      <a href="#courses" class="btn-ghost">
+        Explore Courses
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-num">2.4K+</div>
+      <div class="stat-label">Active Students</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">18</div>
+      <div class="stat-label">Video Modules</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">94%</div>
+      <div class="stat-label">Completion Rate</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- MODEL SECTION -->
+<section id="model">
+  <div class="reveal">
+    <div class="section-label">What We Teach</div>
+    <h2 class="section-title">THE ICT<br>IFVG MODEL</h2>
+    <p class="model-desc">
+      The <strong>Inverse Fair Value Gap (IFVG)</strong> is an advanced ICT concept where
+      a Fair Value Gap gets retested and invalidated — flipping from a bullish to bearish
+      draw or vice versa. Knowing how to read these turns gives you a serious edge in
+      <strong>forex, indices, and futures</strong>.
+    </p>
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="feature-icon">⚡</div>
+        <div>
+          <div class="feature-title">Identify IFVG Formation</div>
+          <div class="feature-desc">Learn to spot the exact candles that create a valid Inverse FVG and why they signal a shift in institutional order flow.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🎯</div>
+        <div>
+          <div class="feature-title">Entry & Target Precision</div>
+          <div class="feature-desc">Combine IFVG with PDH/PDL, sessions, and liquidity sweeps for high-probability confluences.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📊</div>
+        <div>
+          <div class="feature-title">Multi-Timeframe Analysis</div>
+          <div class="feature-desc">Understand how IFVGs on higher timeframes create magnets for price on execution timeframes.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-visual reveal">
+    <div class="chart-header">
+      <span class="chart-pair">NQ1! · 15M</span>
+      <span class="chart-badge">▲ +1.24%</span>
+    </div>
+    <div style="position:relative;">
+      <div class="ifvg-zone"></div>
+      <div class="ifvg-label">↑ IFVG ZONE</div>
+      <div class="candles" id="candleChart"></div>
+    </div>
+    <div class="chart-annotation">Live model illustration — IFVG retest & rejection</div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="courses-header reveal">
+    <div class="section-label">Structured Learning Path</div>
+    <h2 class="section-title">VIDEO COURSES</h2>
+    <p style="color:var(--muted); margin-top:16px; font-size:15px;">Login to unlock the full curriculum. First module is free.</p>
+  </div>
+
+  <div class="courses-grid">
+    <div class="course-card reveal" onclick="openVideoModal('Foundations of Price Delivery', false)">
+      <div class="course-thumb">
+        <div class="course-thumb-bg"></div>
+        <span class="course-level level-beginner">Beginner</span>
+        <div class="play-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      <div class="course-body">
+        <div class="course-num">MODULE 01</div>
+        <div class="course-title">Foundations of Price Delivery</div>
+        <div class="course-desc">Master how institutions move price, key concepts like liquidity, displacement, and why retail setups fail.</div>
+        <div class="course-meta">
+          <span>📹 6 Lessons</span>
+          <span>⏱ 2h 30m</span>
+          <span style="color:#00D897">✓ Free</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card reveal" onclick="requireLogin()">
+      <div class="course-thumb">
+        <div class="course-thumb-bg"></div>
+        <span class="course-level level-beginner">Beginner</span>
+        <div class="locked-overlay"><div class="lock-icon">🔒</div></div>
+        <div class="play-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      <div class="course-body">
+        <div class="course-num">MODULE 02</div>
+        <div class="course-title">Fair Value Gap Deep Dive</div>
+        <div class="course-desc">Every type of FVG explained: bullish, bearish, nested, and how they link to Smart Money Concepts.</div>
+        <div class="course-meta">
+          <span>📹 8 Lessons</span>
+          <span>⏱ 3h 15m</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card reveal" onclick="requireLogin()">
+      <div class="course-thumb">
+        <div class="course-thumb-bg"></div>
+        <span class="course-level level-intermediate">Intermediate</span>
+        <div class="locked-overlay"><div class="lock-icon">🔒</div></div>
+        <div class="play-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      <div class="course-body">
+        <div class="course-num">MODULE 03</div>
+        <div class="course-title">The IFVG Setup — Full System</div>
+        <div class="course-desc">The core course. Learn to identify, validate, and trade the Inverse Fair Value Gap from A to Z.</div>
+        <div class="course-meta">
+          <span>📹 10 Lessons</span>
+          <span>⏱ 4h 45m</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card reveal" onclick="requireLogin()">
+      <div class="course-thumb">
+        <div class="course-thumb-bg"></div>
+        <span class="course-level level-intermediate">Intermediate</span>
+        <div class="locked-overlay"><div class="lock-icon">🔒</div></div>
+        <div class="play-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      <div class="course-body">
+        <div class="course-num">MODULE 04</div>
+        <div class="course-title">Session Trading & Kill Zones</div>
+        <div class="course-desc">Align your IFVG trades with London, NY and Asia sessions for maximum probability and timing.</div>
+        <div class="course-meta">
+          <span>📹 7 Lessons</span>
+          <span>⏱ 3h 00m</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card reveal" onclick="requireLogin()">
+      <div class="course-thumb">
+        <div class="course-thumb-bg"></div>
+        <span class="course-level level-advanced">Advanced</span>
+        <div class="locked-overlay"><div class="lock-icon">🔒</div></div>
+        <div class="play-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      <div class="course-body">
+        <div class="course-num">MODULE 05</div>
+        <div class="course-title">Liquidity & IFVG Confluence</div>
+        <div class="course-desc">Layer external and internal liquidity grabs with IFVG mitigation for sniper entries with tight SLs.</div>
+        <div class="course-meta">
+          <span>📹 9 Lessons</span>
+          <span>⏱ 4h 00m</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card reveal" onclick="requireLogin()">
+      <div class="course-thumb">
+        <div class="course-thumb-bg"></div>
+        <span class="course-level level-advanced">Advanced</span>
+        <div class="locked-overlay"><div class="lock-icon">🔒</div></div>
+        <div class="play-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      <div class="course-body">
+        <div class="course-num">MODULE 06</div>
+        <div class="course-title">Full Trade Breakdown Library</div>
+        <div class="course-desc">20+ real trade walkthroughs applying the full IFVG model on live charts. Screen recordings included.</div>
+        <div class="course-meta">
+          <span>📹 20 Lessons</span>
+          <span>⏱ 6h 30m</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="#" class="nav-logo">IFVG<span>.</span>ACADEMY</a>
+    <p class="footer-desc">Teaching institutional price delivery concepts to serious traders worldwide. Built around the ICT IFVG model.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Learn</h4>
+    <a href="#">Courses</a>
+    <a href="#">Live Sessions</a>
+    <a href="#">Trade Journal</a>
+    <a href="#">Discord Community</a>
+  </div>
+  <div class="footer-col">
+    <h4>Account</h4>
+    <a href="#" onclick="openModal()">Login</a>
+    <a href="#" onclick="openModal()">Register</a>
+    <a href="#">FAQ</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 IFVG<span>.ACADEMY</span> — All rights reserved</span>
+    <span>Risk Disclaimer · Privacy Policy</span>
+  </div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div class="modal-logo">IFVG<span>.</span>ACADEMY</div>
+    <p class="modal-sub">Access your trading education portal</p>
+    <div class="modal-tabs">
+      <button class="tab-btn active" onclick="switchTab('login')">Sign In</button>
+      <button class="tab-btn" onclick="switchTab('register')">Register</button>
+    </div>
+
+    <div id="loginForm" class="form-tab active">
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="trader@example.com" id="loginEmail">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" placeholder="••••••••" id="loginPass">
+      </div>
+      <button class="btn-submit" onclick="doLogin()">Access Dashboard →</button>
+      <div class="modal-footer">
+        No account? <a href="#" onclick="switchTab('register')">Create one free</a>
+      </div>
+    </div>
+
+    <div id="registerForm" class="form-tab">
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-input" placeholder="Your name" id="regName">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="trader@example.com" id="regEmail">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Create Password</label>
+        <input type="password" class="form-input" placeholder="Min. 8 characters" id="regPass">
+      </div>
+      <button class="btn-submit" onclick="doRegister()">Create Account Free →</button>
+      <div class="modal-footer">
+        Already have an account? <a href="#" onclick="switchTab('login')">Sign in</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div class="video-modal-overlay" id="videoModal" onclick="closeVideoModal(event)">
+  <div class="video-modal-box">
+    <button class="video-modal-close" onclick="closeVideoModalDirect()">✕</button>
+    <div class="video-modal-title" id="videoModalTitle">Module Title</div>
+    <div class="video-modal-player">
+      <div class="vmp-icon">▶</div>
+      <div style="font-size:13px; z-index:1; position:relative; text-align:center; padding: 0 40px;">
+        Connect your video hosting (YouTube, Vimeo, Wistia) to embed your course videos here.<br>
+        <span style="color:var(--miami); margin-top:8px; display:block;">Your content will appear in this player.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <div class="dash-welcome">
+    <p style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:2px; color:var(--miami); margin-bottom:8px;">WELCOME BACK</p>
+    <h2>READY TO <span>TRADE</span> SMARTER?</h2>
+  </div>
+
+  <div class="dash-grid">
+    <div class="dash-card">
+      <div class="dash-card-icon">📹</div>
+      <div class="dash-card-value">3</div>
+      <div class="dash-card-label">Videos Completed</div>
+    </div>
+    <div class="dash-card">
+      <div class="dash-card-icon">🔥</div>
+      <div class="dash-card-value">7</div>
+      <div class="dash-card-label">Day Streak</div>
+    </div>
+    <div class="dash-card">
+      <div class="dash-card-icon">⚡</div>
+      <div class="dash-card-value">MOD 2</div>
+      <div class="dash-card-label">Currently On</div>
+    </div>
+  </div>
+
+  <div class="video-section">
+    <h3>CONTINUE LEARNING</h3>
+    <div class="video-grid">
+      <div class="video-card" onclick="openVideoModal('Intro to Price Delivery', false)">
+        <div class="video-thumb">
+          <div class="video-thumb-bg"></div>
+          <div class="video-play">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="video-body">
+          <div class="video-num">MODULE 01 · LESSON 01</div>
+          <div class="video-title">Intro to Price Delivery & Institutional Logic</div>
+          <div class="video-duration">⏱ 18:24</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+        </div>
+      </div>
+      <div class="video-card" onclick="openVideoModal('Liquidity Explained', false)">
+        <div class="video-thumb">
+          <div class="video-thumb-bg"></div>
+          <div class="video-play">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="video-body">
+          <div class="video-num">MODULE 01 · LESSON 02</div>
+          <div class="video-title">Liquidity Explained: Buy-Sides, Sell-Sides & EQHs</div>
+          <div class="video-duration">⏱ 22:10</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+        </div>
+      </div>
+      <div class="video-card" onclick="openVideoModal('What Is a Fair Value Gap?', false)">
+        <div class="video-thumb">
+          <div class="video-thumb-bg"></div>
+          <div class="video-play">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="video-body">
+          <div class="video-num">MODULE 01 · LESSON 03</div>
+          <div class="video-title">What Is a Fair Value Gap? The Foundation</div>
+          <div class="video-duration">⏱ 25:47</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:65%"></div></div>
+        </div>
+      </div>
+      <div class="video-card" onclick="openVideoModal('Reading Displacement Candles', false)">
+        <div class="video-thumb">
+          <div class="video-thumb-bg"></div>
+          <div class="video-play">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="video-body">
+          <div class="video-num">MODULE 01 · LESSON 04</div>
+          <div class="video-title">Reading Displacement Candles & MSS</div>
+          <div class="video-duration">⏱ 19:58</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  });
+  function animateCursor() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+  document.querySelectorAll('a,button,.course-card,.video-card,.feature-item').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px'; cursor.style.height = '20px';
+      ring.style.width = '52px'; ring.style.height = '52px';
+      ring.style.opacity = '0.8';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px'; cursor.style.height = '12px';
+      ring.style.width = '36px'; ring.style.height = '36px';
+      ring.style.opacity = '0.5';
+    });
+  });
+
+  // TICKER
+  const tickers = [
+    {sym:'EUR/USD', price:'1.0892', chg:'+0.14%', up:true},
+    {sym:'GBP/USD', price:'1.2741', chg:'-0.09%', up:false},
+    {sym:'NQ1!', price:'21,340', chg:'+1.24%', up:true},
+    {sym:'ES1!', price:'5,812', chg:'+0.87%', up:true},
+    {sym:'XAU/USD', price:'2,648', chg:'+0.31%', up:true},
+    {sym:'USD/JPY', price:'154.62', chg:'-0.22%', up:false},
+    {sym:'BTC/USD', price:'97,420', chg:'+2.11%', up:true},
+    {sym:'USD/CAD', price:'1.3641', chg:'+0.05%', up:true},
+    {sym:'AUD/USD', price:'0.6520', chg:'-0.18%', up:false},
+    {sym:'GBP/JPY', price:'197.82', chg:'+0.44%', up:true},
+  ];
+  const track = document.getElementById('tickerTrack');
+  const all = [...tickers,...tickers];
+  all.forEach(t => {
+    const el = document.createElement('div');
+    el.className = 'ticker-item';
+    el.innerHTML = `<span class="ticker-sym">${t.sym}</span><span class="ticker-price">${t.price}</span><span class="${t.up?'ticker-up':'ticker-down'}">${t.chg}</span>`;
+    track.appendChild(el);
+  });
+
+  // CANDLE CHART
+  const candles = [
+    {o:60,h:85,l:50,c:75,bull:true},{o:75,h:90,l:68,c:65,bull:false},
+    {o:65,h:80,l:55,c:78,bull:true},{o:78,h:92,l:70,c:70,bull:false},
+    {o:70,h:88,l:62,c:82,bull:true},{o:82,h:95,l:74,c:72,bull:false},
+    {o:72,h:86,l:65,c:84,bull:true},{o:84,h:98,l:78,c:76,bull:false},
+    {o:76,h:94,l:68,c:90,bull:true},{o:90,h:105,l:82,c:80,bull:false},
+    {o:80,h:98,l:72,c:95,bull:true},{o:95,h:110,l:88,c:88,bull:false},
+    {o:88,h:105,l:80,c:102,bull:true},{o:102,h:118,l:94,c:92,bull:false},
+    {o:92,h:108,l:84,c:106,bull:true}
+  ];
+  const container = document.getElementById('candleChart');
+  const maxH = 180;
+  const range = 130;
+  candles.forEach(c => {
+    const wrap = document.createElement('div');
+    wrap.className = 'candle-wrap ' + (c.bull ? 'bull' : 'bear');
+    const bodyH = Math.max(3, Math.abs(c.c - c.o) / range * maxH);
+    const bodyBot = (Math.min(c.o,c.c) - 50) / range * maxH;
+    const wickBot = (c.l - 50) / range * maxH;
+    const wickTop = (c.h - 50) / range * maxH;
+    wrap.innerHTML = `
+      <div class="wick" style="bottom:${wickBot}px; height:${wickTop-wickBot}px;"></div>
+      <div class="candle-body" style="height:${bodyH}px; margin-bottom:${bodyBot}px;"></div>
+    `;
+    container.appendChild(wrap);
+  });
+
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => obs.observe(r));
+
+  // AUTH STATE
+  let loggedIn = false;
+  let userName = '';
+
+  // MODAL
+  function openModal() {
+    document.getElementById('loginModal').classList.add('active');
+  }
+  function closeModal(e) {
+    if(e.target === document.getElementById('loginModal')) closeModalDirect();
+  }
+  function closeModalDirect() {
+    document.getElementById('loginModal').classList.remove('active');
+  }
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach((b,i) => {
+      b.classList.toggle('active', (i===0 && tab==='login') || (i===1 && tab==='register'));
+    });
+    document.getElementById('loginForm').classList.toggle('active', tab==='login');
+    document.getElementById('registerForm').classList.toggle('active', tab==='register');
+  }
+
+  function doLogin() {
+    const email = document.getElementById('loginEmail').value;
+    if(!email) { alert('Please enter your email.'); return; }
+    loggedIn = true;
+    userName = email.split('@')[0];
+    closeModalDirect();
+    showDashboard();
+  }
+  function doRegister() {
+    const name = document.getElementById('regName').value;
+    const email = document.getElementById('regEmail').value;
+    if(!name || !email) { alert('Please fill in all fields.'); return; }
+    loggedIn = true;
+    userName = name;
+    closeModalDirect();
+    showDashboard();
+  }
+
+  function showDashboard() {
+    document.getElementById('hero').style.display = 'none';
+    document.querySelector('.ticker-bar').style.display = 'none';
+    document.getElementById('model').style.display = 'none';
+    document.getElementById('courses').style.display = 'none';
+    const dash = document.getElementById('dashboard');
+    dash.classList.add('active');
+    dash.querySelector('.dash-welcome h2').innerHTML = `READY TO <span>${userName.toUpperCase()}</span>?`;
+    window.scrollTo(0,0);
+  }
+
+  function requireLogin() {
+    if(!loggedIn) {
+      openModal();
+    }
+  }
+
+  // VIDEO MODAL
+  function openVideoModal(title, locked) {
+    if(locked) { openModal(); return; }
+    document.getElementById('videoModalTitle').textContent = title;
+    document.getElementById('videoModal').classList.add('active');
+  }
+  function closeVideoModal(e) {
+    if(e.target === document.getElementById('videoModal')) closeVideoModalDirect();
+  }
+  function closeVideoModalDirect() {
+    document.getElementById('videoModal').classList.remove('active');
+  }
+
+  // Key close
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape') {
+      closeModalDirect();
+      closeVideoModalDirect();
+    }
+  });
+</script>
+</body>
+</html>
