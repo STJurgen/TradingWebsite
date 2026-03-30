@@ -4,939 +4,378 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IFVG Academy — Master the Market</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --miami: #0BCEFD;
-    --miami-dark: #0899BA;
-    --miami-glow: rgba(11,206,253,0.25);
-    --black: #060810;
-    --surface: #0C1020;
-    --surface2: #111827;
-    --border: rgba(11,206,253,0.15);
-    --text: #E8EDF5;
-    --muted: #6B7A99;
-    --white: #ffffff;
-  }
+/* ─── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --miami:      #0BCEFD;
+  --miami-dim:  rgba(11,206,253,.18);
+  --miami-glow: rgba(11,206,253,.35);
+  --black:      #060810;
+  --surf:       #0C1020;
+  --surf2:      #111827;
+  --border:     rgba(11,206,253,.12);
+  --text:       #E8EDF5;
+  --muted:      #6B7A99;
+  --green:      #00D897;
+  --red:        #FF4B6E;
+  --gold:       #F5A623;
+  --sidebar-w:  260px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--text);overflow-x:hidden;cursor:none;}
 
-  * { margin:0; padding:0; box-sizing:border-box; }
+/* ─── CURSOR ─────────────────────────────────────────────── */
+#cur{width:10px;height:10px;background:var(--miami);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s;mix-blend-mode:screen;}
+#cur-ring{width:32px;height:32px;border:1.5px solid var(--miami);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .12s ease;opacity:.45;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:var(--black);}::-webkit-scrollbar-thumb{background:var(--miami);border-radius:3px;}
 
-  html { scroll-behavior: smooth; }
+/* ─── PUBLIC LAYOUT (before login) ──────────────────────── */
+#public-site{display:block;}
+#app{display:none;} /* shown after login */
 
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--black);
-    color: var(--text);
-    overflow-x: hidden;
-    cursor: none;
-  }
+/* ─── NAV ────────────────────────────────────────────────── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:18px 60px;background:linear-gradient(to bottom,rgba(6,8,16,.96),transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:3px;color:#fff;text-decoration:none;}
+.nav-logo span{color:var(--miami);}
+.nav-links{display:flex;gap:32px;align-items:center;}
+.nav-links a{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s;cursor:none;}
+.nav-links a:hover{color:var(--miami);}
+.btn-nav{background:var(--miami)!important;color:var(--black)!important;padding:9px 22px;border-radius:2px;font-weight:700!important;transition:box-shadow .3s,transform .2s!important;}
+.btn-nav:hover{box-shadow:0 0 22px var(--miami-glow);transform:translateY(-1px);}
 
-  /* CUSTOM CURSOR */
-  .cursor {
-    width: 12px; height: 12px;
-    background: var(--miami);
-    border-radius: 50%;
-    position: fixed;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%,-50%);
-    transition: transform 0.1s, width 0.2s, height 0.2s;
-    mix-blend-mode: screen;
-  }
-  .cursor-ring {
-    width: 36px; height: 36px;
-    border: 1.5px solid var(--miami);
-    border-radius: 50%;
-    position: fixed;
-    pointer-events: none;
-    z-index: 9998;
-    transform: translate(-50%,-50%);
-    transition: all 0.15s ease;
-    opacity: 0.5;
-  }
-  body:hover .cursor { opacity: 1; }
+/* ─── HERO ───────────────────────────────────────────────── */
+#hero{min-height:100vh;position:relative;display:flex;align-items:center;padding:120px 60px 80px;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 60% 40%,rgba(11,206,253,.07) 0%,transparent 65%),radial-gradient(ellipse 40% 50% at 15% 80%,rgba(11,206,253,.04) 0%,transparent 60%);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(11,206,253,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(11,206,253,.035) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 90% 80% at 50% 50%,black,transparent);}
+.hero-chart{position:absolute;bottom:0;left:0;right:0;height:44%;pointer-events:none;}
+.hero-content{position:relative;z-index:2;max-width:760px;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--miami);border:1px solid var(--border);padding:6px 14px;border-radius:2px;margin-bottom:28px;animation:fadeUp .7s ease both;}
+.hero-tag::before{content:'';width:6px;height:6px;background:var(--miami);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.25;transform:scale(.65);}}
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(58px,9vw,118px);line-height:.9;letter-spacing:2px;color:#fff;animation:fadeUp .7s .1s ease both;}
+h1 .acc{color:var(--miami);}
+h1 .out{-webkit-text-stroke:1.5px #fff;color:transparent;}
+.hero-sub{font-size:16px;color:var(--muted);line-height:1.75;max-width:460px;margin:26px 0 40px;animation:fadeUp .7s .2s ease both;}
+.hero-sub strong{color:var(--text);}
+.hero-cta{display:flex;gap:16px;align-items:center;animation:fadeUp .7s .3s ease both;}
+.btn-primary{display:inline-flex;align-items:center;gap:9px;background:var(--miami);color:var(--black);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;padding:14px 32px;border-radius:2px;text-decoration:none;border:none;cursor:none;transition:box-shadow .3s,transform .2s;position:relative;overflow:hidden;}
+.btn-primary:hover{box-shadow:0 0 38px rgba(11,206,253,.5);transform:translateY(-2px);}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;color:var(--text);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;cursor:none;transition:color .3s;}
+.btn-ghost:hover{color:var(--miami);}
+.hero-stats{position:absolute;right:60px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:20px;animation:fadeUp .7s .4s ease both;}
+.stat-card{background:rgba(12,16,32,.85);border:1px solid var(--border);padding:18px 26px;border-radius:4px;backdrop-filter:blur(12px);position:relative;overflow:hidden;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--miami);}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--miami);line-height:1;margin-bottom:3px;}
+.stat-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-family:'Space Mono',monospace;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:none;}}
 
-  /* SCROLLBAR */
-  ::-webkit-scrollbar { width: 4px; }
-  ::-webkit-scrollbar-track { background: var(--black); }
-  ::-webkit-scrollbar-thumb { background: var(--miami); border-radius: 4px; }
+/* ─── TICKER ─────────────────────────────────────────────── */
+.ticker-bar{background:var(--surf);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:11px 0;overflow:hidden;}
+.ticker-track{display:flex;gap:56px;animation:tick 32s linear infinite;width:max-content;}
+.ticker-item{display:flex;align-items:center;gap:10px;font-family:'Space Mono',monospace;font-size:11px;white-space:nowrap;}
+.t-sym{color:var(--muted);}.t-px{color:var(--text);font-weight:700;}.t-up{color:var(--green);}.t-dn{color:var(--red);}
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 
-  /* NAV */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 20px 60px;
-    background: linear-gradient(to bottom, rgba(6,8,16,0.95), transparent);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-logo {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 28px;
-    letter-spacing: 3px;
-    color: var(--white);
-    text-decoration: none;
-  }
-  .nav-logo span { color: var(--miami); }
-  .nav-links { display: flex; gap: 36px; align-items: center; }
-  .nav-links a {
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.3s;
-  }
-  .nav-links a:hover { color: var(--miami); }
-  .btn-nav {
-    background: var(--miami);
-    color: var(--black) !important;
-    padding: 10px 24px;
-    border-radius: 2px;
-    font-weight: 700 !important;
-    transition: box-shadow 0.3s, transform 0.2s !important;
-  }
-  .btn-nav:hover {
-    box-shadow: 0 0 24px var(--miami-glow);
-    transform: translateY(-1px);
-    color: var(--black) !important;
-  }
+/* ─── SECTION HELPERS ────────────────────────────────────── */
+.sec-label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--miami);margin-bottom:14px;}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5vw,70px);line-height:1;color:#fff;letter-spacing:1px;}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.vis{opacity:1;transform:none;}
 
-  /* HERO */
-  #hero {
-    min-height: 100vh;
-    position: relative;
-    display: flex; align-items: center; justify-content: center;
-    overflow: hidden;
-    padding: 120px 60px 80px;
-  }
+/* ─── MODEL SECTION ──────────────────────────────────────── */
+#model{padding:110px 60px;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;position:relative;}
+#model::before{content:'IFVG';position:absolute;font-family:'Bebas Neue',sans-serif;font-size:280px;color:rgba(11,206,253,.022);right:-10px;top:50%;transform:translateY(-50%);pointer-events:none;letter-spacing:-8px;}
+.model-desc{font-size:15px;line-height:1.9;color:var(--muted);margin:22px 0 36px;}
+.model-desc strong{color:var(--text);}
+.feat-list{display:flex;flex-direction:column;gap:14px;}
+.feat-item{display:flex;align-items:flex-start;gap:14px;padding:18px;border:1px solid var(--border);border-radius:4px;background:rgba(12,16,32,.5);transition:border-color .3s,background .3s;cursor:none;}
+.feat-item:hover{border-color:var(--miami);background:rgba(11,206,253,.035);}
+.feat-ico{width:38px;height:38px;flex-shrink:0;background:rgba(11,206,253,.1);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:17px;}
+.feat-title{font-weight:600;font-size:14px;margin-bottom:3px;}
+.feat-desc{font-size:12px;color:var(--muted);line-height:1.6;}
+.chart-vis{background:var(--surf);border:1px solid var(--border);border-radius:8px;padding:26px;position:relative;overflow:hidden;}
+.chart-vis::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--miami),transparent);}
+.chart-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+.chart-pair{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;}
+.chart-badge{font-family:'Space Mono',monospace;font-size:10px;background:rgba(0,216,151,.15);color:var(--green);padding:3px 9px;border-radius:2px;}
+.candles{display:flex;align-items:flex-end;gap:5px;height:170px;margin-bottom:14px;position:relative;}
+.cw{display:flex;flex-direction:column;align-items:center;flex:1;height:100%;justify-content:flex-end;position:relative;}
+.wick{width:1.5px;background:currentColor;position:absolute;}
+.cb{width:100%;border-radius:1px;min-height:3px;position:relative;z-index:1;}
+.bull{color:var(--green);}.bear{color:var(--red);}
+.bull .cb{background:var(--green);}.bear .cb{background:var(--red);}
+.ifvg-zone{position:absolute;background:rgba(11,206,253,.1);border-top:1px dashed var(--miami);border-bottom:1px dashed var(--miami);left:42%;right:4%;top:18%;height:32%;pointer-events:none;}
+.ifvg-lbl{position:absolute;right:5%;top:17%;font-family:'Space Mono',monospace;font-size:9px;color:var(--miami);letter-spacing:1px;}
+.chart-ann{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);text-align:center;letter-spacing:1.5px;text-transform:uppercase;border-top:1px solid var(--border);padding-top:12px;}
 
-  .hero-bg {
-    position: absolute; inset: 0;
-    background:
-      radial-gradient(ellipse 80% 60% at 60% 40%, rgba(11,206,253,0.08) 0%, transparent 65%),
-      radial-gradient(ellipse 40% 50% at 20% 80%, rgba(11,206,253,0.05) 0%, transparent 60%);
-  }
-  .hero-grid {
-    position: absolute; inset: 0;
-    background-image:
-      linear-gradient(rgba(11,206,253,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(11,206,253,0.04) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
-  }
+/* ─── PRICING ────────────────────────────────────────────── */
+#pricing{padding:110px 60px;background:var(--surf);position:relative;}
+#pricing::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--miami),transparent);}
+.pricing-header{text-align:center;margin-bottom:60px;}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1020px;margin:0 auto;}
+.plan-card{background:var(--black);border:1px solid var(--border);border-radius:8px;padding:36px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s;cursor:none;}
+.plan-card:hover{transform:translateY(-6px);border-color:var(--miami);box-shadow:0 24px 60px rgba(11,206,253,.1);}
+.plan-card.featured{border-color:var(--miami);background:linear-gradient(160deg,rgba(11,206,253,.06) 0%,var(--black) 50%);}
+.plan-card.featured::before{content:'MOST POPULAR';position:absolute;top:16px;right:-28px;background:var(--miami);color:var(--black);font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;padding:4px 40px;transform:rotate(45deg) translateY(-10px);transform-origin:top right;}
+.plan-badge{display:inline-flex;align-items:center;gap:6px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;}
+.plan-badge.free-b{color:var(--muted);}
+.plan-badge.prem-b{color:var(--miami);}
+.plan-badge.unli-b{color:var(--gold);}
+.plan-price{font-family:'Bebas Neue',sans-serif;font-size:64px;line-height:1;margin-bottom:4px;}
+.plan-price span{font-size:28px;vertical-align:top;margin-top:8px;display:inline-block;}
+.plan-price small{font-size:18px;color:var(--muted);}
+.plan-billing{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1.5px;color:var(--muted);margin-bottom:28px;}
+.plan-divider{height:1px;background:var(--border);margin:24px 0;}
+.plan-features{display:flex;flex-direction:column;gap:11px;margin-bottom:32px;}
+.plan-feat{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);}
+.plan-feat.yes{color:var(--text);}
+.plan-feat .fi{width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;}
+.fi-yes{background:rgba(0,216,151,.15);color:var(--green);}
+.fi-no{background:rgba(107,122,153,.1);color:var(--muted);}
+.btn-plan{width:100%;padding:13px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;border-radius:3px;cursor:none;border:none;transition:all .3s;}
+.btn-free{background:transparent;border:1px solid var(--border);color:var(--muted);}
+.btn-free:hover{border-color:var(--miami);color:var(--miami);}
+.btn-prem{background:var(--miami);color:var(--black);font-weight:700;}
+.btn-prem:hover{box-shadow:0 0 30px rgba(11,206,253,.45);}
+.btn-unli{background:linear-gradient(135deg,#F5A623,#F06F00);color:var(--black);font-weight:700;}
+.btn-unli:hover{box-shadow:0 0 30px rgba(245,166,35,.4);}
 
-  /* Animated chart lines */
-  .chart-lines {
-    position: absolute; bottom: 0; left: 0; right: 0; height: 45%;
-    pointer-events: none;
-  }
+/* ─── COURSES (public) ───────────────────────────────────── */
+#courses{padding:110px 60px;}
+.courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1100px;margin:0 auto;}
+.course-card{background:var(--surf);border:1px solid var(--border);border-radius:6px;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s;cursor:none;position:relative;}
+.course-card:hover{transform:translateY(-5px);border-color:var(--miami);box-shadow:0 20px 50px rgba(11,206,253,.1);}
+.c-thumb{height:170px;background:var(--surf2);position:relative;display:flex;align-items:center;justify-content:center;}
+.c-thumb-bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(11,206,253,.07),transparent 60%);}
+.play-btn{width:48px;height:48px;background:var(--miami);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;transition:transform .3s,box-shadow .3s;}
+.course-card:hover .play-btn{transform:scale(1.1);box-shadow:0 0 28px rgba(11,206,253,.55);}
+.play-btn svg{margin-left:3px;}
+.c-level{position:absolute;top:11px;left:11px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:2px;z-index:2;}
+.l-beg{background:rgba(11,206,253,.18);color:var(--miami);}
+.l-int{background:rgba(255,165,0,.18);color:orange;}
+.l-adv{background:rgba(255,75,110,.18);color:var(--red);}
+.lock-ov{position:absolute;inset:0;background:rgba(6,8,16,.72);display:flex;align-items:center;justify-content:center;z-index:3;backdrop-filter:blur(2px);font-size:26px;}
+.c-body{padding:22px;}
+.c-num{font-family:'Space Mono',monospace;font-size:9px;color:var(--miami);letter-spacing:2px;margin-bottom:7px;}
+.c-title{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:1px;color:#fff;margin-bottom:9px;}
+.c-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:18px;}
+.c-meta{display:flex;align-items:center;gap:14px;font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);border-top:1px solid var(--border);padding-top:14px;}
 
-  .hero-content {
-    position: relative; z-index: 2;
-    max-width: 780px;
-    text-align: left;
-  }
-  .hero-tag {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: 'Space Mono', monospace;
-    font-size: 11px; letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--miami);
-    border: 1px solid var(--border);
-    padding: 7px 16px;
-    border-radius: 2px;
-    margin-bottom: 32px;
-    animation: fadeUp 0.8s ease both;
-  }
-  .hero-tag::before {
-    content: '';
-    width: 6px; height: 6px;
-    background: var(--miami);
-    border-radius: 50%;
-    animation: pulse 2s infinite;
-  }
+/* ─── FOOTER ─────────────────────────────────────────────── */
+footer{background:var(--surf);border-top:1px solid var(--border);padding:56px 60px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:56px;}
+.f-brand .nav-logo{display:inline-block;margin-bottom:10px;}
+.f-desc{font-size:12px;color:var(--muted);line-height:1.7;max-width:270px;}
+.f-col h4{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--miami);margin-bottom:18px;}
+.f-col a{display:block;font-size:12px;color:var(--muted);text-decoration:none;cursor:none;margin-bottom:9px;transition:color .3s;}
+.f-col a:hover{color:var(--text);}
+.f-bot{grid-column:1/-1;border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
+.f-bot span{color:var(--miami);}
 
-  @keyframes pulse {
-    0%,100% { opacity:1; transform: scale(1); }
-    50% { opacity:0.3; transform: scale(0.7); }
-  }
+/* ─────────────────────────────────────────────────────────── */
+/* ─── APP (post-login) ───────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────── */
+#app{min-height:100vh;display:flex;}
 
-  h1 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(64px, 10vw, 130px);
-    line-height: 0.92;
-    letter-spacing: 2px;
-    color: var(--white);
-    animation: fadeUp 0.8s 0.1s ease both;
-    margin-bottom: 8px;
-  }
-  h1 .accent { color: var(--miami); }
-  h1 .outline {
-    -webkit-text-stroke: 1.5px var(--white);
-    color: transparent;
-  }
-  .hero-sub {
-    font-size: 17px;
-    color: var(--muted);
-    line-height: 1.7;
-    max-width: 480px;
-    margin: 28px 0 44px;
-    animation: fadeUp 0.8s 0.2s ease both;
-  }
-  .hero-sub strong { color: var(--text); }
+/* SIDEBAR */
+.sidebar{width:var(--sidebar-w);background:var(--surf);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;z-index:150;display:flex;flex-direction:column;transition:transform .3s;}
+.sb-logo{padding:24px 22px 18px;border-bottom:1px solid var(--border);}
+.sb-logo a{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;color:#fff;text-decoration:none;}
+.sb-logo a span{color:var(--miami);}
+.sb-user{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--border);}
+.sb-avatar{width:36px;height:36px;border-radius:50%;background:var(--miami);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--black);flex-shrink:0;}
+.sb-uname{font-size:13px;font-weight:600;line-height:1.2;}
+.sb-plan{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--miami);}
+.sb-nav{flex:1;padding:16px 12px;overflow-y:auto;}
+.sb-section{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);padding:12px 10px 6px;margin-top:8px;}
+.sb-link{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:4px;color:var(--muted);text-decoration:none;cursor:none;transition:background .25s,color .25s;font-size:13px;border:none;background:none;width:100%;text-align:left;}
+.sb-link:hover{background:rgba(11,206,253,.07);color:var(--text);}
+.sb-link.active{background:rgba(11,206,253,.12);color:var(--miami);}
+.sb-link.active .sb-icon{color:var(--miami);}
+.sb-icon{font-size:16px;width:20px;text-align:center;flex-shrink:0;}
+.sb-badge{margin-left:auto;background:var(--miami);color:var(--black);font-family:'Space Mono',monospace;font-size:9px;padding:2px 7px;border-radius:2px;font-weight:700;}
+.sb-badge.soon{background:rgba(107,122,153,.25);color:var(--muted);}
+.sb-footer{padding:16px 22px;border-top:1px solid var(--border);}
+.sb-logout{display:flex;align-items:center;gap:10px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);background:none;border:none;cursor:none;transition:color .3s;padding:0;}
+.sb-logout:hover{color:var(--red);}
 
-  .hero-cta {
-    display: flex; gap: 16px; align-items: center;
-    animation: fadeUp 0.8s 0.3s ease both;
-  }
-  .btn-primary {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: var(--miami);
-    color: var(--black);
-    font-family: 'Space Mono', monospace;
-    font-size: 12px; letter-spacing: 2px;
-    text-transform: uppercase;
-    font-weight: 700;
-    padding: 16px 36px;
-    border-radius: 2px;
-    text-decoration: none;
-    border: none; cursor: none;
-    transition: box-shadow 0.3s, transform 0.2s;
-    position: relative; overflow: hidden;
-  }
-  .btn-primary::after {
-    content: '';
-    position: absolute; inset: 0;
-    background: rgba(255,255,255,0.12);
-    transform: translateX(-100%);
-    transition: transform 0.4s;
-  }
-  .btn-primary:hover::after { transform: translateX(0); }
-  .btn-primary:hover {
-    box-shadow: 0 0 40px rgba(11,206,253,0.5);
-    transform: translateY(-2px);
-  }
-  .btn-ghost {
-    display: inline-flex; align-items: center; gap: 8px;
-    color: var(--text);
-    font-family: 'Space Mono', monospace;
-    font-size: 12px; letter-spacing: 2px;
-    text-transform: uppercase;
-    text-decoration: none;
-    cursor: none;
-    transition: color 0.3s;
-  }
-  .btn-ghost:hover { color: var(--miami); }
-  .btn-ghost svg { transition: transform 0.3s; }
-  .btn-ghost:hover svg { transform: translateX(4px); }
+/* MAIN CONTENT AREA */
+.app-main{margin-left:var(--sidebar-w);flex:1;min-height:100vh;padding:36px 44px;}
+.page{display:none;}
+.page.active{display:block;}
 
-  .hero-stats {
-    position: absolute; right: 60px; top: 50%;
-    transform: translateY(-50%);
-    display: flex; flex-direction: column; gap: 24px;
-    animation: fadeUp 0.8s 0.4s ease both;
-  }
-  .stat-card {
-    background: rgba(12,16,32,0.8);
-    border: 1px solid var(--border);
-    padding: 20px 28px;
-    border-radius: 4px;
-    backdrop-filter: blur(12px);
-    position: relative;
-    overflow: hidden;
-  }
-  .stat-card::before {
-    content: '';
-    position: absolute; top: 0; left: 0;
-    width: 3px; height: 100%;
-    background: var(--miami);
-  }
-  .stat-num {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 38px;
-    color: var(--miami);
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-  .stat-label {
-    font-size: 11px; letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--muted);
-    font-family: 'Space Mono', monospace;
-  }
+/* PAGE HEADER */
+.page-hdr{margin-bottom:36px;}
+.page-hdr h2{font-family:'Bebas Neue',sans-serif;font-size:48px;letter-spacing:2px;line-height:1;}
+.page-hdr h2 span{color:var(--miami);}
+.page-hdr p{color:var(--muted);font-size:14px;margin-top:6px;}
 
-  @keyframes fadeUp {
-    from { opacity:0; transform: translateY(30px); }
-    to { opacity:1; transform: translateY(0); }
-  }
+/* DASHBOARD */
+.dash-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:36px;}
+.dc{background:var(--surf);border:1px solid var(--border);border-radius:6px;padding:22px;position:relative;overflow:hidden;transition:border-color .3s;}
+.dc:hover{border-color:var(--miami);}
+.dc::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--miami);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.dc:hover::after{transform:scaleX(1);}
+.dc-icon{font-size:22px;margin-bottom:10px;}
+.dc-val{font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--miami);line-height:1;}
+.dc-lbl{font-size:11px;color:var(--muted);margin-top:3px;}
+.dash-row{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-bottom:20px;}
+.widget{background:var(--surf);border:1px solid var(--border);border-radius:6px;padding:22px;}
+.widget h3{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;margin-bottom:18px;}
+.recent-video{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border);cursor:none;transition:background .2s;border-radius:3px;}
+.recent-video:last-child{border-bottom:none;}
+.rv-thumb{width:80px;height:48px;background:var(--surf2);border-radius:3px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--miami);font-size:16px;}
+.rv-title{font-size:13px;font-weight:500;line-height:1.4;flex:1;}
+.rv-dur{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);}
+.prog-bar{height:3px;background:var(--border);border-radius:2px;margin-top:5px;}
+.prog-fill{height:100%;background:var(--miami);border-radius:2px;}
+.next-event{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);}
+.next-event:last-child{border-bottom:none;}
+.ev-impact{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.ev-high{background:var(--red);}
+.ev-med{background:var(--gold);}
+.ev-low{background:var(--green);}
+.ev-info{flex:1;}
+.ev-title{font-size:12px;font-weight:500;}
+.ev-cur{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);}
+.ev-time{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);}
 
-  /* TICKER */
-  .ticker-bar {
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 12px 0;
-    overflow: hidden;
-  }
-  .ticker-track {
-    display: flex; gap: 60px;
-    animation: ticker 30s linear infinite;
-    width: max-content;
-  }
-  .ticker-item {
-    display: flex; align-items: center; gap: 12px;
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    white-space: nowrap;
-  }
-  .ticker-sym { color: var(--muted); }
-  .ticker-price { color: var(--text); font-weight: 700; }
-  .ticker-up { color: #00D897; }
-  .ticker-down { color: #FF4B6E; }
+/* VIDEOS PAGE */
+.module-block{margin-bottom:36px;}
+.mod-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--surf);border:1px solid var(--border);border-radius:6px 6px 0 0;cursor:none;transition:border-color .3s;}
+.mod-header:hover{border-color:var(--miami);}
+.mod-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;}
+.mod-meta{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);}
+.mod-toggle{color:var(--miami);font-size:18px;transition:transform .3s;}
+.mod-lessons{border:1px solid var(--border);border-top:none;border-radius:0 0 6px 6px;overflow:hidden;}
+.lesson-row{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--border);cursor:none;transition:background .25s;}
+.lesson-row:last-child{border-bottom:none;}
+.lesson-row:hover{background:rgba(11,206,253,.04);}
+.lesson-row.locked{opacity:.5;cursor:not-allowed;}
+.lr-num{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);width:28px;}
+.lr-done{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;}
+.lr-done.done{background:rgba(0,216,151,.15);border-color:var(--green);color:var(--green);}
+.lr-title{flex:1;font-size:13px;}
+.lr-dur{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);}
+.lr-lock{font-size:13px;color:var(--muted);}
 
-  @keyframes ticker {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
+/* PDF PAGE */
+.pdf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;}
+.pdf-card{background:var(--surf);border:1px solid var(--border);border-radius:6px;padding:22px;cursor:none;transition:border-color .3s,transform .3s;}
+.pdf-card:hover{border-color:var(--miami);transform:translateY(-3px);}
+.pdf-card.locked{opacity:.55;}
+.pdf-icon{font-size:36px;margin-bottom:14px;}
+.pdf-title{font-weight:600;font-size:14px;margin-bottom:6px;}
+.pdf-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:16px;}
+.pdf-meta{display:flex;align-items:center;justify-content:space-between;font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);}
+.pdf-dl{display:inline-flex;align-items:center;gap:6px;background:rgba(11,206,253,.12);color:var(--miami);padding:6px 14px;border-radius:2px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;border:none;cursor:none;transition:background .3s;}
+.pdf-dl:hover{background:rgba(11,206,253,.22);}
+.pdf-locked-tag{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-family:'Space Mono',monospace;font-size:10px;}
 
-  /* SECTION TITLES */
-  .section-label {
-    font-family: 'Space Mono', monospace;
-    font-size: 11px; letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--miami);
-    margin-bottom: 16px;
-  }
-  .section-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(42px, 5vw, 72px);
-    line-height: 1;
-    color: var(--white);
-    letter-spacing: 1px;
-  }
+/* COMMUNITY WINS PAGE */
+.wins-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;}
+.win-card{background:var(--surf);border:1px solid var(--border);border-radius:6px;padding:22px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s;}
+.win-card:hover{border-color:var(--miami);transform:translateY(-3px);}
+.win-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--green),transparent);}
+.win-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.win-pair{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--miami);}
+.win-rr{font-family:'Space Mono',monospace;font-size:10px;background:rgba(0,216,151,.12);color:var(--green);padding:3px 9px;border-radius:2px;}
+.win-title{font-weight:600;font-size:14px;margin-bottom:8px;}
+.win-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:16px;}
+.win-footer{display:flex;align-items:center;justify-content:space-between;}
+.win-pnl{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--green);}
+.win-meta{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);}
+.win-like{display:flex;align-items:center;gap:5px;background:none;border:1px solid var(--border);color:var(--muted);font-family:'Space Mono',monospace;font-size:10px;padding:5px 12px;border-radius:2px;cursor:none;transition:all .3s;}
+.win-like:hover{border-color:var(--miami);color:var(--miami);}
+.post-win-btn{display:inline-flex;align-items:center;gap:8px;background:var(--miami);color:var(--black);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;padding:12px 28px;border-radius:2px;border:none;cursor:none;transition:box-shadow .3s;}
+.post-win-btn:hover{box-shadow:0 0 28px rgba(11,206,253,.4);}
 
-  /* ABOUT / MODEL */
-  #model {
-    padding: 120px 60px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-    position: relative;
-  }
-  #model::before {
-    content: 'IFVG';
-    position: absolute;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 300px;
-    color: rgba(11,206,253,0.025);
-    right: -20px; top: 50%;
-    transform: translateY(-50%);
-    pointer-events: none;
-    letter-spacing: -10px;
-  }
-  .model-desc {
-    font-size: 16px; line-height: 1.9;
-    color: var(--muted);
-    margin: 24px 0 40px;
-  }
-  .model-desc strong { color: var(--text); }
+/* NEWS / CALENDAR PAGE */
+.cal-coming{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:360px;gap:16px;text-align:center;}
+.cal-icon{font-size:64px;opacity:.4;}
+.cal-title{font-family:'Bebas Neue',sans-serif;font-size:48px;letter-spacing:2px;color:#fff;}
+.cal-title span{color:var(--miami);}
+.cal-sub{font-size:14px;color:var(--muted);max-width:400px;line-height:1.7;}
+.cal-badge{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;background:rgba(245,166,35,.15);color:var(--gold);padding:6px 16px;border-radius:2px;border:1px solid rgba(245,166,35,.25);}
+/* Preview calendar events */
+.cal-preview{max-width:640px;margin:32px auto 0;}
+.cal-event{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--surf);border:1px solid var(--border);border-radius:4px;margin-bottom:10px;}
+.cal-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.cal-ev-info{flex:1;}
+.cal-ev-name{font-size:13px;font-weight:500;}
+.cal-ev-meta{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);margin-top:2px;}
+.cal-ev-val{text-align:right;}
+.cal-ev-fcast{font-size:12px;color:var(--text);}
+.cal-ev-prev{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);}
 
-  .feature-list { display: flex; flex-direction: column; gap: 16px; }
-  .feature-item {
-    display: flex; align-items: flex-start; gap: 16px;
-    padding: 20px;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    background: rgba(12,16,32,0.5);
-    transition: border-color 0.3s, background 0.3s;
-    cursor: none;
-  }
-  .feature-item:hover {
-    border-color: var(--miami);
-    background: rgba(11,206,253,0.04);
-  }
-  .feature-icon {
-    width: 40px; height: 40px; flex-shrink: 0;
-    background: rgba(11,206,253,0.12);
-    border-radius: 3px;
-    display: flex; align-items: center; justify-content: center;
-    color: var(--miami);
-    font-size: 18px;
-  }
-  .feature-title {
-    font-weight: 600; font-size: 15px;
-    margin-bottom: 4px;
-  }
-  .feature-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+/* ─── MODALS ─────────────────────────────────────────────── */
+.overlay{position:fixed;inset:0;background:rgba(6,8,16,.94);backdrop-filter:blur(18px);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s;}
+.overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--surf);border:1px solid var(--border);border-radius:8px;width:420px;padding:44px;position:relative;transform:translateY(24px);transition:transform .35s;}
+.overlay.open .modal{transform:none;}
+.modal::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--miami),transparent);}
+.modal-x{position:absolute;top:18px;right:18px;background:none;border:none;color:var(--muted);font-size:18px;cursor:none;transition:color .3s;}
+.modal-x:hover{color:var(--miami);}
+.m-logo{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:3px;color:#fff;margin-bottom:6px;}
+.m-logo span{color:var(--miami);}
+.m-sub{font-size:12px;color:var(--muted);margin-bottom:32px;}
+.m-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:28px;}
+.m-tab{flex:1;background:none;border:none;padding:11px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);cursor:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .3s,border-color .3s;}
+.m-tab.on{color:var(--miami);border-bottom-color:var(--miami);}
+.m-form{display:none;}
+.m-form.on{display:block;}
+.fg{margin-bottom:18px;}
+.fl{display:block;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
+.fi{width:100%;background:var(--black);border:1px solid var(--border);border-radius:3px;padding:12px 15px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:border-color .3s,box-shadow .3s;}
+.fi:focus{border-color:var(--miami);box-shadow:0 0 0 3px rgba(11,206,253,.09);}
+.fi::placeholder{color:var(--muted);}
+.btn-submit{width:100%;background:var(--miami);color:var(--black);border:none;padding:14px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;border-radius:3px;cursor:none;margin-top:6px;transition:box-shadow .3s,transform .2s;}
+.btn-submit:hover{box-shadow:0 0 28px rgba(11,206,253,.45);transform:translateY(-1px);}
+.m-foot{text-align:center;margin-top:16px;font-size:12px;color:var(--muted);}
+.m-foot a{color:var(--miami);text-decoration:none;cursor:none;}
+.msg{padding:10px 14px;border-radius:3px;font-size:12px;margin-bottom:14px;display:none;}
+.msg.err{background:rgba(255,75,110,.12);color:var(--red);border:1px solid rgba(255,75,110,.2);}
+.msg.ok{background:rgba(0,216,151,.12);color:var(--green);border:1px solid rgba(0,216,151,.2);}
 
-  /* CHART VISUAL */
-  .chart-visual {
-    position: relative;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 30px;
-    overflow: hidden;
-  }
-  .chart-visual::before {
-    content: '';
-    position: absolute; top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--miami), transparent);
-  }
-  .chart-header {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 24px;
-  }
-  .chart-pair {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 22px; letter-spacing: 2px;
-  }
-  .chart-badge {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    background: rgba(0,216,151,0.15);
-    color: #00D897;
-    padding: 4px 10px;
-    border-radius: 2px;
-  }
+/* VIDEO MODAL */
+.vid-modal{width:820px;max-width:92vw;padding:0;background:none;border:none;}
+.vid-modal::before{display:none;}
+.vid-player{width:100%;aspect-ratio:16/9;background:var(--surf);border:1px solid var(--border);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--muted);font-family:'Space Mono',monospace;font-size:11px;position:relative;overflow:hidden;}
+.vid-player::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(11,206,253,.04),transparent);}
+.vid-big-icon{font-size:56px;color:var(--miami);opacity:.25;z-index:1;}
+.vid-player-txt{z-index:1;text-align:center;padding:0 40px;letter-spacing:1px;line-height:1.8;}
+.vid-modal-title{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;color:#fff;padding:16px 2px 12px;}
+.vid-modal-x{position:absolute;top:-36px;right:0;background:none;border:none;color:var(--muted);font-size:20px;cursor:none;}
 
-  /* Candle chart */
-  .candles {
-    display: flex; align-items: flex-end;
-    gap: 6px; height: 180px;
-    margin-bottom: 16px;
-  }
-  .candle-wrap {
-    display: flex; flex-direction: column;
-    align-items: center; flex: 1;
-    height: 100%;
-    justify-content: flex-end;
-    position: relative;
-  }
-  .wick {
-    width: 1.5px;
-    background: currentColor;
-    position: absolute;
-  }
-  .candle-body {
-    width: 100%;
-    border-radius: 1px;
-    min-height: 3px;
-    position: relative;
-    z-index: 1;
-  }
-  .bull { color: #00D897; }
-  .bear { color: #FF4B6E; }
-  .bull .candle-body { background: #00D897; }
-  .bear .candle-body { background: #FF4B6E; }
+/* POST WIN MODAL */
+.post-modal{width:480px;}
+.textarea{width:100%;background:var(--black);border:1px solid var(--border);border-radius:3px;padding:12px 15px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;resize:vertical;min-height:80px;transition:border-color .3s;}
+.textarea:focus{border-color:var(--miami);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 
-  /* IFVG zone overlay */
-  .ifvg-zone {
-    position: absolute;
-    background: rgba(11,206,253,0.12);
-    border-top: 1px dashed var(--miami);
-    border-bottom: 1px dashed var(--miami);
-    left: 40%;
-    right: 5%;
-    top: 20%;
-    height: 30%;
-    pointer-events: none;
-  }
-  .ifvg-label {
-    position: absolute;
-    right: 6%;
-    top: 22%;
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    color: var(--miami);
-    letter-spacing: 1px;
-  }
-
-  .chart-annotation {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    color: var(--muted);
-    text-align: center;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    border-top: 1px solid var(--border);
-    padding-top: 14px;
-  }
-
-  /* COURSES */
-  #courses {
-    padding: 120px 60px;
-    background: var(--surface);
-    position: relative;
-  }
-  #courses::before {
-    content: '';
-    position: absolute; top: 0; left: 0; right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--miami), transparent);
-  }
-  .courses-header {
-    text-align: center; margin-bottom: 64px;
-  }
-  .courses-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-  .course-card {
-    background: var(--black);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    overflow: hidden;
-    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-    cursor: none;
-    position: relative;
-  }
-  .course-card:hover {
-    transform: translateY(-6px);
-    border-color: var(--miami);
-    box-shadow: 0 20px 60px rgba(11,206,253,0.12);
-  }
-  .course-thumb {
-    height: 180px;
-    position: relative;
-    overflow: hidden;
-    background: var(--surface2);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .course-thumb-bg {
-    position: absolute; inset: 0;
-    background: linear-gradient(135deg, rgba(11,206,253,0.08), transparent 60%);
-  }
-  .play-btn {
-    width: 52px; height: 52px;
-    background: var(--miami);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    position: relative; z-index: 1;
-    transition: transform 0.3s, box-shadow 0.3s;
-  }
-  .course-card:hover .play-btn {
-    transform: scale(1.1);
-    box-shadow: 0 0 30px rgba(11,206,253,0.6);
-  }
-  .play-btn svg { margin-left: 3px; }
-
-  .course-level {
-    position: absolute; top: 12px; left: 12px;
-    font-family: 'Space Mono', monospace;
-    font-size: 10px; letter-spacing: 1.5px;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 2px;
-    z-index: 2;
-  }
-  .level-beginner { background: rgba(11,206,253,0.2); color: var(--miami); }
-  .level-intermediate { background: rgba(255,165,0,0.2); color: orange; }
-  .level-advanced { background: rgba(255,75,110,0.2); color: #FF4B6E; }
-
-  .locked-overlay {
-    position: absolute; inset: 0;
-    background: rgba(6,8,16,0.75);
-    display: flex; align-items: center; justify-content: center;
-    z-index: 3;
-    backdrop-filter: blur(2px);
-  }
-  .lock-icon {
-    font-size: 28px; opacity: 0.7;
-  }
-
-  .course-body { padding: 24px; }
-  .course-num {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px; color: var(--miami);
-    letter-spacing: 2px; margin-bottom: 8px;
-  }
-  .course-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 22px; letter-spacing: 1px;
-    color: var(--white);
-    margin-bottom: 10px;
-  }
-  .course-desc {
-    font-size: 13px; color: var(--muted);
-    line-height: 1.6; margin-bottom: 20px;
-  }
-  .course-meta {
-    display: flex; align-items: center; gap: 16px;
-    font-family: 'Space Mono', monospace;
-    font-size: 11px; color: var(--muted);
-    border-top: 1px solid var(--border);
-    padding-top: 16px;
-  }
-  .course-meta span { display: flex; align-items: center; gap: 5px; }
-
-  /* LOGIN MODAL */
-  .modal-overlay {
-    position: fixed; inset: 0;
-    background: rgba(6,8,16,0.92);
-    backdrop-filter: blur(16px);
-    z-index: 1000;
-    display: flex; align-items: center; justify-content: center;
-    opacity: 0; pointer-events: none;
-    transition: opacity 0.4s;
-  }
-  .modal-overlay.active {
-    opacity: 1; pointer-events: all;
-  }
-  .modal {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    width: 440px;
-    padding: 48px;
-    position: relative;
-    transform: translateY(30px);
-    transition: transform 0.4s;
-  }
-  .modal-overlay.active .modal {
-    transform: translateY(0);
-  }
-  .modal::before {
-    content: '';
-    position: absolute; top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--miami), transparent);
-  }
-  .modal-close {
-    position: absolute; top: 20px; right: 20px;
-    background: none; border: none;
-    color: var(--muted); font-size: 20px;
-    cursor: none;
-    transition: color 0.3s;
-  }
-  .modal-close:hover { color: var(--miami); }
-  .modal-logo {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 26px; letter-spacing: 3px;
-    margin-bottom: 8px;
-    color: var(--white);
-  }
-  .modal-logo span { color: var(--miami); }
-  .modal-sub {
-    font-size: 13px; color: var(--muted);
-    margin-bottom: 36px;
-  }
-  .modal-tabs {
-    display: flex; gap: 0;
-    margin-bottom: 32px;
-    border-bottom: 1px solid var(--border);
-  }
-  .tab-btn {
-    flex: 1;
-    background: none; border: none;
-    padding: 12px;
-    font-family: 'Space Mono', monospace;
-    font-size: 11px; letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--muted);
-    cursor: none;
-    border-bottom: 2px solid transparent;
-    margin-bottom: -1px;
-    transition: color 0.3s, border-color 0.3s;
-  }
-  .tab-btn.active {
-    color: var(--miami);
-    border-bottom-color: var(--miami);
-  }
-  .form-group { margin-bottom: 20px; }
-  .form-label {
-    display: block;
-    font-family: 'Space Mono', monospace;
-    font-size: 10px; letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 8px;
-  }
-  .form-input {
-    width: 100%;
-    background: var(--black);
-    border: 1px solid var(--border);
-    border-radius: 3px;
-    padding: 13px 16px;
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.3s, box-shadow 0.3s;
-  }
-  .form-input:focus {
-    border-color: var(--miami);
-    box-shadow: 0 0 0 3px rgba(11,206,253,0.1);
-  }
-  .form-input::placeholder { color: var(--muted); }
-  .btn-submit {
-    width: 100%;
-    background: var(--miami);
-    color: var(--black);
-    border: none;
-    padding: 15px;
-    font-family: 'Space Mono', monospace;
-    font-size: 12px; letter-spacing: 2px;
-    text-transform: uppercase;
-    font-weight: 700;
-    border-radius: 3px;
-    cursor: none;
-    margin-top: 8px;
-    transition: box-shadow 0.3s, transform 0.2s;
-  }
-  .btn-submit:hover {
-    box-shadow: 0 0 30px rgba(11,206,253,0.5);
-    transform: translateY(-1px);
-  }
-  .modal-footer {
-    text-align: center;
-    margin-top: 20px;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .modal-footer a {
-    color: var(--miami);
-    text-decoration: none;
-    cursor: none;
-  }
-  .form-tab { display: none; }
-  .form-tab.active { display: block; }
-
-  /* DASHBOARD (post-login) */
-  #dashboard {
-    display: none;
-    padding: 120px 60px 80px;
-    min-height: 100vh;
-  }
-  #dashboard.active { display: block; }
-  .dash-welcome {
-    margin-bottom: 48px;
-  }
-  .dash-welcome h2 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 56px;
-    letter-spacing: 2px;
-  }
-  .dash-welcome h2 span { color: var(--miami); }
-  .dash-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 20px;
-    margin-bottom: 48px;
-  }
-  .dash-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 28px;
-    position: relative; overflow: hidden;
-  }
-  .dash-card::before {
-    content: '';
-    position: absolute; top: 0; left: 0;
-    width: 100%; height: 2px;
-    background: var(--miami);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.4s;
-  }
-  .dash-card:hover::before { transform: scaleX(1); }
-  .dash-card-icon { font-size: 28px; margin-bottom: 12px; }
-  .dash-card-value {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 44px; color: var(--miami);
-    line-height: 1;
-  }
-  .dash-card-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
-
-  .video-section h3 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 32px; letter-spacing: 2px;
-    margin-bottom: 24px;
-  }
-  .video-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
-    gap: 20px;
-  }
-  .video-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    overflow: hidden;
-    cursor: none;
-    transition: transform 0.3s, border-color 0.3s;
-  }
-  .video-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--miami);
-  }
-  .video-thumb {
-    height: 150px;
-    background: var(--surface2);
-    display: flex; align-items: center; justify-content: center;
-    position: relative;
-  }
-  .video-thumb-bg {
-    position: absolute; inset: 0;
-    background: linear-gradient(135deg, rgba(11,206,253,0.1), transparent);
-  }
-  .video-play {
-    width: 42px; height: 42px;
-    background: var(--miami);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    z-index: 1; position: relative;
-  }
-  .video-body { padding: 16px; }
-  .video-num {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px; color: var(--miami);
-    letter-spacing: 2px; margin-bottom: 6px;
-  }
-  .video-title {
-    font-weight: 600; font-size: 14px;
-    line-height: 1.4; margin-bottom: 8px;
-  }
-  .video-duration {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px; color: var(--muted);
-  }
-  .progress-bar {
-    height: 2px; background: var(--border);
-    margin-top: 10px;
-  }
-  .progress-fill {
-    height: 100%;
-    background: var(--miami);
-    border-radius: 2px;
-  }
-
-  /* FOOTER */
-  footer {
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    padding: 60px;
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 60px;
-    align-items: start;
-  }
-  .footer-brand .nav-logo { display: inline-block; margin-bottom: 12px; }
-  .footer-desc { font-size: 13px; color: var(--muted); line-height: 1.7; max-width: 280px; }
-  .footer-col h4 {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px; letter-spacing: 2.5px;
-    text-transform: uppercase;
-    color: var(--miami);
-    margin-bottom: 20px;
-  }
-  .footer-col a {
-    display: block;
-    font-size: 13px; color: var(--muted);
-    text-decoration: none; cursor: none;
-    margin-bottom: 10px;
-    transition: color 0.3s;
-  }
-  .footer-col a:hover { color: var(--text); }
-  .footer-bottom {
-    grid-column: 1/-1;
-    border-top: 1px solid var(--border);
-    padding-top: 28px;
-    display: flex; justify-content: space-between;
-    font-family: 'Space Mono', monospace;
-    font-size: 10px; letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .footer-bottom span { color: var(--miami); }
-
-  /* SCROLL ANIMATIONS */
-  .reveal {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reveal.visible {
-    opacity: 1; transform: none;
-  }
-
-  /* VIDEO MODAL */
-  .video-modal-overlay {
-    position: fixed; inset: 0;
-    background: rgba(6,8,16,0.97);
-    z-index: 2000;
-    display: flex; align-items: center; justify-content: center;
-    opacity: 0; pointer-events: none;
-    transition: opacity 0.3s;
-  }
-  .video-modal-overlay.active {
-    opacity: 1; pointer-events: all;
-  }
-  .video-modal-box {
-    width: 800px; max-width: 90vw;
-    position: relative;
-  }
-  .video-modal-player {
-    width: 100%;
-    aspect-ratio: 16/9;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    display: flex; align-items: center; justify-content: center;
-    flex-direction: column; gap: 16px;
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    color: var(--muted);
-    position: relative; overflow: hidden;
-  }
-  .video-modal-player::before {
-    content: '';
-    position: absolute; inset: 0;
-    background: linear-gradient(135deg, rgba(11,206,253,0.05), transparent);
-  }
-  .vmp-icon {
-    font-size: 60px;
-    color: var(--miami);
-    opacity: 0.3;
-  }
-  .video-modal-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 28px; letter-spacing: 2px;
-    margin-bottom: 8px;
-    color: var(--white);
-  }
-  .video-modal-close {
-    position: absolute; top: -40px; right: 0;
-    background: none; border: none;
-    color: var(--muted); font-size: 22px;
-    cursor: none;
-  }
-
-  @media (max-width: 900px) {
-    nav { padding: 16px 24px; }
-    #hero { padding: 100px 24px 60px; }
-    .hero-stats { display: none; }
-    #model { grid-template-columns: 1fr; padding: 80px 24px; }
-    #courses { padding: 80px 24px; }
-    .courses-grid { grid-template-columns: 1fr; }
-    footer { grid-template-columns: 1fr; padding: 40px 24px; gap: 32px; }
-    #dashboard { padding: 100px 24px 60px; }
-    .dash-grid { grid-template-columns: 1fr; }
-  }
+@media(max-width:900px){
+  nav{padding:14px 20px;}
+  .hero-stats{display:none;}
+  #hero{padding:90px 20px 60px;}
+  #model,#pricing,#courses,footer{padding:70px 20px;}
+  .pricing-grid,.courses-grid{grid-template-columns:1fr;}
+  footer{grid-template-columns:1fr;}
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:none;}
+  .app-main{margin-left:0;padding:20px;}
+  .dash-cards{grid-template-columns:repeat(2,1fr);}
+  .dash-row{grid-template-columns:1fr;}
+}
 </style>
 </head>
 <body>
 
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- ══════════════ PUBLIC SITE ══════════════ -->
+<div id="public-site">
 
 <!-- NAV -->
 <nav>
@@ -944,8 +383,9 @@
   <div class="nav-links">
     <a href="#model">The Model</a>
     <a href="#courses">Courses</a>
-    <a href="#" onclick="openModal()">Login</a>
-    <a href="#" class="btn-nav" onclick="openModal(); return false;">Start Learning</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#" onclick="openModal();return false;">Login</a>
+    <a href="#" class="btn-nav" onclick="openModal();return false;">Start Free</a>
   </div>
 </nav>
 
@@ -953,593 +393,724 @@
 <section id="hero">
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
-
-  <!-- Animated SVG chart -->
-  <svg class="chart-lines" viewBox="0 0 1440 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <svg class="hero-chart" viewBox="0 0 1440 280" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#0BCEFD" stop-opacity="0.3"/>
-        <stop offset="100%" stop-color="#0BCEFD" stop-opacity="0"/>
+      <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0BCEFD" stop-opacity=".28"/><stop offset="100%" stop-color="#0BCEFD" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <path d="M0,220 L80,200 L160,215 L200,180 L240,190 L300,140 L360,155 L400,100 L440,120 L480,95 L520,110 L580,65 L620,80 L660,50 L700,70 L740,40 L800,55 L860,30 L920,45 L960,20 L1000,35 L1060,15 L1100,28 L1160,10 L1200,22 L1280,5 L1360,18 L1440,8 L1440,300 L0,300 Z" fill="url(#lineGrad)" opacity="0.5"/>
-    <path d="M0,220 L80,200 L160,215 L200,180 L240,190 L300,140 L360,155 L400,100 L440,120 L480,95 L520,110 L580,65 L620,80 L660,50 L700,70 L740,40 L800,55 L860,30 L920,45 L960,20 L1000,35 L1060,15 L1100,28 L1160,10 L1200,22 L1280,5 L1360,18 L1440,8" fill="none" stroke="#0BCEFD" stroke-width="2" opacity="0.6">
-      <animate attributeName="stroke-dashoffset" from="3000" to="0" dur="4s" fill="freeze"/>
-      <animate attributeName="d" attributeType="XML"
-        from="M0,250 L80,250 L160,250 L200,250 L240,250 L300,250 L360,250 L400,250 L440,250 L480,250 L520,250 L580,250 L620,250 L660,250 L700,250 L740,250 L800,250 L860,250 L920,250 L960,250 L1000,250 L1060,250 L1100,250 L1160,250 L1200,250 L1280,250 L1360,250 L1440,250"
-        to="M0,220 L80,200 L160,215 L200,180 L240,190 L300,140 L360,155 L400,100 L440,120 L480,95 L520,110 L580,65 L620,80 L660,50 L700,70 L740,40 L800,55 L860,30 L920,45 L960,20 L1000,35 L1060,15 L1100,28 L1160,10 L1200,22 L1280,5 L1360,18 L1440,8"
-        dur="2.5s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
+    <path d="M0,210 L100,188 L200,200 L260,162 L320,175 L400,118 L460,136 L520,88 L580,104 L640,62 L700,78 L760,38 L820,54 L880,22 L940,40 L1000,14 L1060,28 L1120,8 L1180,20 L1260,4 L1360,16 L1440,6 L1440,280 L0,280 Z" fill="url(#hg)" opacity=".55"/>
+    <path d="M0,210 L100,188 L200,200 L260,162 L320,175 L400,118 L460,136 L520,88 L580,104 L640,62 L700,78 L760,38 L820,54 L880,22 L940,40 L1000,14 L1060,28 L1120,8 L1180,20 L1260,4 L1360,16 L1440,6" fill="none" stroke="#0BCEFD" stroke-width="2" opacity=".6">
+      <animate attributeName="stroke-dashoffset" from="2800" to="0" dur="3.5s" fill="freeze"/>
     </path>
-    <!-- IFVG zone -->
-    <rect x="560" y="40" width="200" height="80" fill="rgba(11,206,253,0.08)" stroke="#0BCEFD" stroke-width="1" stroke-dasharray="5,4"/>
-    <text x="660" y="35" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="#0BCEFD" letter-spacing="2">IFVG</text>
+    <rect x="560" y="36" width="190" height="76" fill="rgba(11,206,253,.07)" stroke="#0BCEFD" stroke-width="1" stroke-dasharray="5,4"/>
+    <text x="655" y="30" text-anchor="middle" font-family="Space Mono,monospace" font-size="10" fill="#0BCEFD" letter-spacing="2">IFVG ZONE</text>
   </svg>
-
   <div class="hero-content">
     <div class="hero-tag">ICT Inner Circle — IFVG Model</div>
-    <h1>
-      MASTER<br>
-      THE <span class="accent">IFVG</span><br>
-      <span class="outline">MODEL</span>
-    </h1>
-    <p class="hero-sub">
-      Learn to identify <strong>Inverse Fair Value Gaps</strong> with precision.
-      Structured video courses for traders who are serious about understanding
-      price delivery and smart money concepts.
-    </p>
+    <h1>MASTER<br>THE <span class="acc">IFVG</span><br><span class="out">MODEL</span></h1>
+    <p class="hero-sub">Learn to identify <strong>Inverse Fair Value Gaps</strong> with precision. Structured video courses for traders who are serious about smart money concepts.</p>
     <div class="hero-cta">
-      <a href="#" class="btn-primary" onclick="openModal(); return false;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      <a href="#" class="btn-primary" onclick="openModal();return false;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
         Start Free Today
       </a>
-      <a href="#courses" class="btn-ghost">
-        Explore Courses
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
+      <a href="#pricing" class="btn-ghost">View Pricing →</a>
     </div>
   </div>
-
   <div class="hero-stats">
-    <div class="stat-card">
-      <div class="stat-num">2.4K+</div>
-      <div class="stat-label">Active Students</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num">18</div>
-      <div class="stat-label">Video Modules</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num">94%</div>
-      <div class="stat-label">Completion Rate</div>
-    </div>
+    <div class="stat-card"><div class="stat-num">2.4K+</div><div class="stat-label">Students</div></div>
+    <div class="stat-card"><div class="stat-num">18</div><div class="stat-label">Modules</div></div>
+    <div class="stat-card"><div class="stat-num">94%</div><div class="stat-label">Completion</div></div>
   </div>
 </section>
 
 <!-- TICKER -->
-<div class="ticker-bar">
-  <div class="ticker-track" id="tickerTrack"></div>
-</div>
+<div class="ticker-bar"><div class="ticker-track" id="tickerTrack"></div></div>
 
-<!-- MODEL SECTION -->
+<!-- MODEL -->
 <section id="model">
   <div class="reveal">
-    <div class="section-label">What We Teach</div>
-    <h2 class="section-title">THE ICT<br>IFVG MODEL</h2>
-    <p class="model-desc">
-      The <strong>Inverse Fair Value Gap (IFVG)</strong> is an advanced ICT concept where
-      a Fair Value Gap gets retested and invalidated — flipping from a bullish to bearish
-      draw or vice versa. Knowing how to read these turns gives you a serious edge in
-      <strong>forex, indices, and futures</strong>.
-    </p>
-    <div class="feature-list">
-      <div class="feature-item">
-        <div class="feature-icon">⚡</div>
-        <div>
-          <div class="feature-title">Identify IFVG Formation</div>
-          <div class="feature-desc">Learn to spot the exact candles that create a valid Inverse FVG and why they signal a shift in institutional order flow.</div>
-        </div>
-      </div>
-      <div class="feature-item">
-        <div class="feature-icon">🎯</div>
-        <div>
-          <div class="feature-title">Entry & Target Precision</div>
-          <div class="feature-desc">Combine IFVG with PDH/PDL, sessions, and liquidity sweeps for high-probability confluences.</div>
-        </div>
-      </div>
-      <div class="feature-item">
-        <div class="feature-icon">📊</div>
-        <div>
-          <div class="feature-title">Multi-Timeframe Analysis</div>
-          <div class="feature-desc">Understand how IFVGs on higher timeframes create magnets for price on execution timeframes.</div>
-        </div>
-      </div>
+    <div class="sec-label">What We Teach</div>
+    <h2 class="sec-title">THE ICT<br>IFVG MODEL</h2>
+    <p class="model-desc">The <strong>Inverse Fair Value Gap (IFVG)</strong> occurs when an FVG gets retested and invalidated — flipping the bias. Mastering this gives you a real edge in <strong>forex, indices, and futures</strong>.</p>
+    <div class="feat-list">
+      <div class="feat-item"><div class="feat-ico">⚡</div><div><div class="feat-title">Identify IFVG Formation</div><div class="feat-desc">Spot the exact candles that create a valid Inverse FVG and the shift in institutional order flow.</div></div></div>
+      <div class="feat-item"><div class="feat-ico">🎯</div><div><div class="feat-title">Entry & Target Precision</div><div class="feat-desc">Combine IFVG with PDH/PDL, sessions, and liquidity sweeps for high-probability confluences.</div></div></div>
+      <div class="feat-item"><div class="feat-ico">📊</div><div><div class="feat-title">Multi-Timeframe Analysis</div><div class="feat-desc">Understand how IFVGs on higher timeframes create magnets on execution timeframes.</div></div></div>
     </div>
   </div>
-
-  <div class="chart-visual reveal">
-    <div class="chart-header">
-      <span class="chart-pair">NQ1! · 15M</span>
-      <span class="chart-badge">▲ +1.24%</span>
-    </div>
+  <div class="chart-vis reveal">
+    <div class="chart-hdr"><span class="chart-pair">NQ1! · 15M</span><span class="chart-badge">▲ +1.24%</span></div>
     <div style="position:relative;">
-      <div class="ifvg-zone"></div>
-      <div class="ifvg-label">↑ IFVG ZONE</div>
+      <div class="ifvg-zone"></div><div class="ifvg-lbl">↑ IFVG ZONE</div>
       <div class="candles" id="candleChart"></div>
     </div>
-    <div class="chart-annotation">Live model illustration — IFVG retest & rejection</div>
+    <div class="chart-ann">Live model illustration — IFVG retest &amp; rejection</div>
   </div>
 </section>
 
-<!-- COURSES -->
-<section id="courses">
-  <div class="courses-header reveal">
-    <div class="section-label">Structured Learning Path</div>
-    <h2 class="section-title">VIDEO COURSES</h2>
-    <p style="color:var(--muted); margin-top:16px; font-size:15px;">Login to unlock the full curriculum. First module is free.</p>
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-header reveal">
+    <div class="sec-label">Choose Your Path</div>
+    <h2 class="sec-title">SIMPLE PRICING</h2>
+    <p style="color:var(--muted);margin-top:14px;font-size:14px;">Start free. Upgrade when you're ready to go deep.</p>
   </div>
+  <div class="pricing-grid">
 
+    <!-- FREE -->
+    <div class="plan-card reveal">
+      <div class="plan-badge free-b">🆓 Free Starter</div>
+      <div class="plan-price"><span>€</span>0</div>
+      <div class="plan-billing">Forever free · No card needed</div>
+      <div class="plan-divider"></div>
+      <div class="plan-features">
+        <div class="plan-feat yes"><div class="fi fi-yes">✓</div>Module 1 — Foundations (6 videos)</div>
+        <div class="plan-feat yes"><div class="fi fi-yes">✓</div>IFVG Cheat Sheet PDF</div>
+        <div class="plan-feat yes"><div class="fi fi-yes">✓</div>Kill Zones Schedule PDF</div>
+        <div class="plan-feat yes"><div class="fi fi-yes">✓</div>Community Wins (view only)</div>
+        <div class="plan-feat"><div class="fi fi-no">✕</div>Full video library (Modules 2–6)</div>
+        <div class="plan-feat"><div class="fi fi-no">✕</div>Premium PDFs & workbooks</div>
+        <div class="plan-feat"><div class="fi fi-no">✕</div>Post community wins</div>
+        <div class="plan-feat"><div class="fi fi-no">✕</div>News calendar & bot (coming soon)</div>
+      </div>
+      <button class="btn-plan btn-free" onclick="openModal()">Get Started Free</button>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="plan-card featured reveal">
+      <div class="plan-badge prem-b">⚡ Premium Monthly</div>
+      <div class="plan-price"><span>€</span>29<small>/mo</small></div>
+      <div class="plan-billing">Billed monthly · Cancel anytime</div>
+      <div class="plan-divider"></div>
+      <div class="plan-features">
+        <div class="plan-feat yes"><div class="fi fi-yes">✓</div>Everything in Free</div>
+        <div class="plan-feat yes"><div class="fi fi-yes">✓</div>All 6 modules (40+ videos)</div>
+        <div class="plan-feat yes"><div class="fi fi-yes">✓</div>Full PDF library & workbooks</div>
+        <div class="plan-feat yes"><div class="fi fi-yes">✓</div>Post community wins</div>
+        <div class="plan-feat yes"><div class="fi fi-yes">✓</div>Trade journal template</div>
+        <div class="plan-feat yes"><div class="fi fi-yes">✓</div>Full model blueprint (40 pages)</div>
+        <div class="plan-feat"><div class="fi fi-no">✕</div>Modules 7–8 (advanced)</div>
+        <div class="plan-feat"><div class="fi fi-no">✕</div>News bot & calendar (coming soon)</div>
+      </div>
+      <button class="btn-plan btn-prem" onclick="openModal()">Start Premium →</button>
+    </div>
+
+    <!-- UNLIMITED -->
+    <div class="plan-card reveal">
+      <div class="plan-badge unli-b">🏆 Unlimited Pro</div>
+      <div class="plan-price" style="color:var(--gold);"><span style="color:var(--gold);">€</span>149</div>
+      <div class="plan-billing">One-time payment · Lifetime access</div>
+      <div class="plan-divider"></div>
+      <div class="plan-features">
+        <div class="plan-feat yes"><div class="fi fi-yes">✓</div>Everything in Premium</div>
+        <div class="plan-feat yes"><div class="fi fi-yes">✓</div>Advanced Modules 7 & 8</div>
+        <div class="plan-feat yes"><div class="fi fi-yes">✓</div>All future modules FREE</div>
+        <div class="plan-feat yes"><div class="fi fi-yes">✓</div>News bot & economic calendar</div>
+        <div class="plan-feat yes"><div class="fi fi-yes">✓</div>Priority community access</div>
+        <div class="plan-feat yes"><div class="fi fi-yes">✓</div>Advanced entry checklist PDF</div>
+        <div class="plan-feat yes"><div class="fi fi-yes">✓</div>Never pay again</div>
+        <div class="plan-feat yes"><div class="fi fi-yes">✓</div>Direct support channel</div>
+      </div>
+      <button class="btn-plan btn-unli" onclick="openModal()">Get Lifetime Access →</button>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES (public preview) -->
+<section id="courses">
+  <div style="text-align:center;margin-bottom:52px;" class="reveal">
+    <div class="sec-label">Structured Learning Path</div>
+    <h2 class="sec-title">VIDEO COURSES</h2>
+    <p style="color:var(--muted);margin-top:14px;font-size:14px;">Module 1 is free. Login to unlock the full curriculum.</p>
+  </div>
   <div class="courses-grid">
-    <div class="course-card reveal" onclick="openVideoModal('Foundations of Price Delivery', false)">
-      <div class="course-thumb">
-        <div class="course-thumb-bg"></div>
-        <span class="course-level level-beginner">Beginner</span>
-        <div class="play-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
-        </div>
-      </div>
-      <div class="course-body">
-        <div class="course-num">MODULE 01</div>
-        <div class="course-title">Foundations of Price Delivery</div>
-        <div class="course-desc">Master how institutions move price, key concepts like liquidity, displacement, and why retail setups fail.</div>
-        <div class="course-meta">
-          <span>📹 6 Lessons</span>
-          <span>⏱ 2h 30m</span>
-          <span style="color:#00D897">✓ Free</span>
-        </div>
-      </div>
+    <div class="course-card reveal" onclick="openModal()">
+      <div class="c-thumb"><div class="c-thumb-bg"></div><span class="c-level l-beg">Beginner</span><div class="play-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div></div>
+      <div class="c-body"><div class="c-num">MODULE 01</div><div class="c-title">Foundations of Price Delivery</div><div class="c-desc">How institutions move price, liquidity, displacement, and why retail setups fail.</div><div class="c-meta"><span>📹 6 Lessons</span><span>⏱ 2h 30m</span><span style="color:var(--green)">✓ Free</span></div></div>
     </div>
-
-    <div class="course-card reveal" onclick="requireLogin()">
-      <div class="course-thumb">
-        <div class="course-thumb-bg"></div>
-        <span class="course-level level-beginner">Beginner</span>
-        <div class="locked-overlay"><div class="lock-icon">🔒</div></div>
-        <div class="play-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
-        </div>
-      </div>
-      <div class="course-body">
-        <div class="course-num">MODULE 02</div>
-        <div class="course-title">Fair Value Gap Deep Dive</div>
-        <div class="course-desc">Every type of FVG explained: bullish, bearish, nested, and how they link to Smart Money Concepts.</div>
-        <div class="course-meta">
-          <span>📹 8 Lessons</span>
-          <span>⏱ 3h 15m</span>
-        </div>
-      </div>
+    <div class="course-card reveal" onclick="openModal()">
+      <div class="c-thumb"><div class="c-thumb-bg"></div><span class="c-level l-beg">Beginner</span><div class="lock-ov">🔒</div><div class="play-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div></div>
+      <div class="c-body"><div class="c-num">MODULE 02</div><div class="c-title">Fair Value Gap Deep Dive</div><div class="c-desc">Every type of FVG: bullish, bearish, nested, and Smart Money links.</div><div class="c-meta"><span>📹 8 Lessons</span><span>⏱ 3h 15m</span></div></div>
     </div>
-
-    <div class="course-card reveal" onclick="requireLogin()">
-      <div class="course-thumb">
-        <div class="course-thumb-bg"></div>
-        <span class="course-level level-intermediate">Intermediate</span>
-        <div class="locked-overlay"><div class="lock-icon">🔒</div></div>
-        <div class="play-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
-        </div>
-      </div>
-      <div class="course-body">
-        <div class="course-num">MODULE 03</div>
-        <div class="course-title">The IFVG Setup — Full System</div>
-        <div class="course-desc">The core course. Learn to identify, validate, and trade the Inverse Fair Value Gap from A to Z.</div>
-        <div class="course-meta">
-          <span>📹 10 Lessons</span>
-          <span>⏱ 4h 45m</span>
-        </div>
-      </div>
+    <div class="course-card reveal" onclick="openModal()">
+      <div class="c-thumb"><div class="c-thumb-bg"></div><span class="c-level l-int">Intermediate</span><div class="lock-ov">🔒</div><div class="play-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div></div>
+      <div class="c-body"><div class="c-num">MODULE 03</div><div class="c-title">The IFVG Setup — Full System</div><div class="c-desc">Identify, validate, and trade the Inverse Fair Value Gap from A to Z.</div><div class="c-meta"><span>📹 10 Lessons</span><span>⏱ 4h 45m</span></div></div>
     </div>
-
-    <div class="course-card reveal" onclick="requireLogin()">
-      <div class="course-thumb">
-        <div class="course-thumb-bg"></div>
-        <span class="course-level level-intermediate">Intermediate</span>
-        <div class="locked-overlay"><div class="lock-icon">🔒</div></div>
-        <div class="play-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
-        </div>
-      </div>
-      <div class="course-body">
-        <div class="course-num">MODULE 04</div>
-        <div class="course-title">Session Trading & Kill Zones</div>
-        <div class="course-desc">Align your IFVG trades with London, NY and Asia sessions for maximum probability and timing.</div>
-        <div class="course-meta">
-          <span>📹 7 Lessons</span>
-          <span>⏱ 3h 00m</span>
-        </div>
-      </div>
+    <div class="course-card reveal" onclick="openModal()">
+      <div class="c-thumb"><div class="c-thumb-bg"></div><span class="c-level l-int">Intermediate</span><div class="lock-ov">🔒</div><div class="play-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div></div>
+      <div class="c-body"><div class="c-num">MODULE 04</div><div class="c-title">Session Trading & Kill Zones</div><div class="c-desc">Align IFVG trades with London, NY, and Asia sessions for max probability.</div><div class="c-meta"><span>📹 7 Lessons</span><span>⏱ 3h 00m</span></div></div>
     </div>
-
-    <div class="course-card reveal" onclick="requireLogin()">
-      <div class="course-thumb">
-        <div class="course-thumb-bg"></div>
-        <span class="course-level level-advanced">Advanced</span>
-        <div class="locked-overlay"><div class="lock-icon">🔒</div></div>
-        <div class="play-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
-        </div>
-      </div>
-      <div class="course-body">
-        <div class="course-num">MODULE 05</div>
-        <div class="course-title">Liquidity & IFVG Confluence</div>
-        <div class="course-desc">Layer external and internal liquidity grabs with IFVG mitigation for sniper entries with tight SLs.</div>
-        <div class="course-meta">
-          <span>📹 9 Lessons</span>
-          <span>⏱ 4h 00m</span>
-        </div>
-      </div>
+    <div class="course-card reveal" onclick="openModal()">
+      <div class="c-thumb"><div class="c-thumb-bg"></div><span class="c-level l-adv">Advanced</span><div class="lock-ov">🔒</div><div class="play-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div></div>
+      <div class="c-body"><div class="c-num">MODULE 05</div><div class="c-title">Liquidity & IFVG Confluence</div><div class="c-desc">Layer liquidity grabs with IFVG mitigation for sniper entries.</div><div class="c-meta"><span>📹 9 Lessons</span><span>⏱ 4h 00m</span></div></div>
     </div>
-
-    <div class="course-card reveal" onclick="requireLogin()">
-      <div class="course-thumb">
-        <div class="course-thumb-bg"></div>
-        <span class="course-level level-advanced">Advanced</span>
-        <div class="locked-overlay"><div class="lock-icon">🔒</div></div>
-        <div class="play-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
-        </div>
-      </div>
-      <div class="course-body">
-        <div class="course-num">MODULE 06</div>
-        <div class="course-title">Full Trade Breakdown Library</div>
-        <div class="course-desc">20+ real trade walkthroughs applying the full IFVG model on live charts. Screen recordings included.</div>
-        <div class="course-meta">
-          <span>📹 20 Lessons</span>
-          <span>⏱ 6h 30m</span>
-        </div>
-      </div>
+    <div class="course-card reveal" onclick="openModal()">
+      <div class="c-thumb"><div class="c-thumb-bg"></div><span class="c-level l-adv">Advanced</span><div class="lock-ov">🔒</div><div class="play-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div></div>
+      <div class="c-body"><div class="c-num">MODULE 06</div><div class="c-title">Full Trade Breakdown Library</div><div class="c-desc">20+ real trade walkthroughs on live charts. Screen recordings included.</div><div class="c-meta"><span>📹 20 Lessons</span><span>⏱ 6h 30m</span></div></div>
     </div>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-brand">
-    <a href="#" class="nav-logo">IFVG<span>.</span>ACADEMY</a>
-    <p class="footer-desc">Teaching institutional price delivery concepts to serious traders worldwide. Built around the ICT IFVG model.</p>
-  </div>
-  <div class="footer-col">
-    <h4>Learn</h4>
-    <a href="#">Courses</a>
-    <a href="#">Live Sessions</a>
-    <a href="#">Trade Journal</a>
-    <a href="#">Discord Community</a>
-  </div>
-  <div class="footer-col">
-    <h4>Account</h4>
-    <a href="#" onclick="openModal()">Login</a>
-    <a href="#" onclick="openModal()">Register</a>
-    <a href="#">FAQ</a>
-    <a href="#">Contact</a>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2025 IFVG<span>.ACADEMY</span> — All rights reserved</span>
-    <span>Risk Disclaimer · Privacy Policy</span>
-  </div>
+  <div class="f-brand"><a href="#" class="nav-logo">IFVG<span>.</span>ACADEMY</a><p class="f-desc">Teaching institutional price delivery to serious traders worldwide. Built around the ICT IFVG model.</p></div>
+  <div class="f-col"><h4>Learn</h4><a href="#">Courses</a><a href="#">Live Sessions</a><a href="#">Community Wins</a><a href="#">Discord</a></div>
+  <div class="f-col"><h4>Account</h4><a href="#" onclick="openModal()">Login</a><a href="#" onclick="openModal()">Register</a><a href="#pricing">Pricing</a><a href="#">Contact</a></div>
+  <div class="f-bot"><span>© 2025 IFVG<span>.ACADEMY</span> — All rights reserved</span><span>Risk Disclaimer · Privacy</span></div>
 </footer>
 
-<!-- LOGIN MODAL -->
-<div class="modal-overlay" id="loginModal" onclick="closeModal(event)">
+</div><!-- /public-site -->
+
+<!-- ══════════════ APP (post-login) ══════════════ -->
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-logo"><a href="#">IFVG<span>.</span>ACADEMY</a></div>
+    <div class="sb-user">
+      <div class="sb-avatar" id="sbAvatar">T</div>
+      <div><div class="sb-uname" id="sbName">Trader</div><div class="sb-plan" id="sbPlan">FREE PLAN</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-section">Main</div>
+      <button class="sb-link active" onclick="showPage('dashboard')"><span class="sb-icon">🏠</span> Dashboard</button>
+      <div class="sb-section">Education</div>
+      <button class="sb-link" onclick="showPage('videos')"><span class="sb-icon">📹</span> Video Courses</button>
+      <button class="sb-link" onclick="showPage('pdfs')"><span class="sb-icon">📄</span> Course PDFs</button>
+      <div class="sb-section">Community</div>
+      <button class="sb-link" onclick="showPage('wins')"><span class="sb-icon">🏆</span> Community Wins <span class="sb-badge">4</span></button>
+      <div class="sb-section">Tools</div>
+      <button class="sb-link" onclick="showPage('calendar')"><span class="sb-icon">📅</span> News Calendar <span class="sb-badge soon">Soon</span></button>
+      <button class="sb-link" onclick="showPage('calendar')"><span class="sb-icon">🤖</span> News Bot <span class="sb-badge soon">Soon</span></button>
+      <div class="sb-section">Account</div>
+      <button class="sb-link" onclick="showPage('pricing-app')"><span class="sb-icon">⚡</span> Upgrade Plan</button>
+    </nav>
+    <div class="sb-footer">
+      <button class="sb-logout" onclick="doLogout()">← Logout</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="app-main">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-hdr">
+        <h2>WELCOME BACK, <span id="dashName">TRADER</span></h2>
+        <p>Here's your learning overview for today.</p>
+      </div>
+      <div class="dash-cards">
+        <div class="dc"><div class="dc-icon">📹</div><div class="dc-val" id="dcVideos">3</div><div class="dc-lbl">Videos Completed</div></div>
+        <div class="dc"><div class="dc-icon">🔥</div><div class="dc-val" id="dcStreak">7</div><div class="dc-lbl">Day Streak</div></div>
+        <div class="dc"><div class="dc-icon">📄</div><div class="dc-val">2</div><div class="dc-lbl">PDFs Downloaded</div></div>
+        <div class="dc"><div class="dc-icon">🏆</div><div class="dc-val">4</div><div class="dc-lbl">Community Wins</div></div>
+      </div>
+      <div class="dash-row">
+        <div class="widget">
+          <h3>Continue Learning</h3>
+          <div class="recent-video" onclick="openVideo('Intro to Price Delivery')">
+            <div class="rv-thumb">▶</div>
+            <div style="flex:1"><div class="rv-title">Intro to Price Delivery & Institutional Logic</div><div class="rv-dur">MOD 01 · 18:24</div><div class="prog-bar"><div class="prog-fill" style="width:100%"></div></div></div>
+          </div>
+          <div class="recent-video" onclick="openVideo('Liquidity Explained')">
+            <div class="rv-thumb">▶</div>
+            <div style="flex:1"><div class="rv-title">Liquidity Explained: Buy-Sides, Sell-Sides & EQHs</div><div class="rv-dur">MOD 01 · 22:10</div><div class="prog-bar"><div class="prog-fill" style="width:100%"></div></div></div>
+          </div>
+          <div class="recent-video" onclick="openVideo('What Is a Fair Value Gap?')">
+            <div class="rv-thumb">▶</div>
+            <div style="flex:1"><div class="rv-title">What Is a Fair Value Gap? — The Foundation</div><div class="rv-dur">MOD 01 · 25:47</div><div class="prog-bar"><div class="prog-fill" style="width:65%"></div></div></div>
+          </div>
+        </div>
+        <div class="widget">
+          <h3>Upcoming News</h3>
+          <div class="next-event"><div class="ev-impact ev-high"></div><div class="ev-info"><div class="ev-title">Non-Farm Payrolls</div><div class="ev-cur">USD · High Impact</div></div><div class="ev-time">Tomorrow</div></div>
+          <div class="next-event"><div class="ev-impact ev-high"></div><div class="ev-info"><div class="ev-title">ECB Rate Decision</div><div class="ev-cur">EUR · High Impact</div></div><div class="ev-time">In 2 days</div></div>
+          <div class="next-event"><div class="ev-impact ev-high"></div><div class="ev-info"><div class="ev-title">GBP CPI y/y</div><div class="ev-cur">GBP · High Impact</div></div><div class="ev-time">In 3 days</div></div>
+          <div class="next-event"><div class="ev-impact ev-med"></div><div class="ev-info"><div class="ev-title">Core PCE Price Index</div><div class="ev-cur">USD · Medium</div></div><div class="ev-time">In 5 days</div></div>
+          <div style="margin-top:16px;"><button class="btn-plan btn-free" style="width:100%;font-size:10px;" onclick="showPage('calendar')">View Full Calendar →</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIDEOS -->
+    <div class="page" id="page-videos">
+      <div class="page-hdr"><h2>VIDEO <span>COURSES</span></h2><p>Work through each module in order for the best results.</p></div>
+      <div id="videoModules"></div>
+    </div>
+
+    <!-- PDFs -->
+    <div class="page" id="page-pdfs">
+      <div class="page-hdr"><h2>COURSE <span>PDFS</span></h2><p>Download your guides and reference sheets.</p></div>
+      <div class="pdf-grid" id="pdfGrid"></div>
+    </div>
+
+    <!-- COMMUNITY WINS -->
+    <div class="page" id="page-wins">
+      <div class="page-hdr" style="display:flex;justify-content:space-between;align-items:flex-end;">
+        <div><h2>COMMUNITY <span>WINS</span></h2><p>Shared setups by IFVG Academy students.</p></div>
+        <button class="post-win-btn" onclick="openPostWin()">+ Share Your Win</button>
+      </div>
+      <div class="wins-grid" id="winsGrid"></div>
+    </div>
+
+    <!-- CALENDAR / NEWS BOT -->
+    <div class="page" id="page-calendar">
+      <div class="page-hdr"><h2>NEWS <span>BOT</span> & CALENDAR</h2><p>Economic events and AI-powered market analysis.</p></div>
+      <div class="cal-coming">
+        <div class="cal-icon">🤖</div>
+        <div class="cal-title">COMING <span>SOON</span></div>
+        <div class="cal-badge">IN DEVELOPMENT</div>
+        <p class="cal-sub">The News Bot and Economic Calendar are being built. You'll get real-time impact alerts, ICT-filtered high-impact events, and AI commentary on how news aligns with your IFVG setups.</p>
+      </div>
+      <div class="cal-preview">
+        <p style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--miami);margin-bottom:16px;text-transform:uppercase;">Preview — Upcoming Events</p>
+        <div class="cal-event"><div class="cal-dot" style="background:var(--red)"></div><div class="cal-ev-info"><div class="cal-ev-name">Non-Farm Payrolls</div><div class="cal-ev-meta">USD · HIGH IMPACT · Tomorrow 13:30 UTC</div></div><div class="cal-ev-val"><div class="cal-ev-fcast">185K</div><div class="cal-ev-prev">Prev: 227K</div></div></div>
+        <div class="cal-event"><div class="cal-dot" style="background:var(--red)"></div><div class="cal-ev-info"><div class="cal-ev-name">ECB Interest Rate Decision</div><div class="cal-ev-meta">EUR · HIGH IMPACT · In 2 days</div></div><div class="cal-ev-val"><div class="cal-ev-fcast">3.65%</div><div class="cal-ev-prev">Prev: 3.65%</div></div></div>
+        <div class="cal-event"><div class="cal-dot" style="background:var(--red)"></div><div class="cal-ev-info"><div class="cal-ev-name">GBP CPI y/y</div><div class="cal-ev-meta">GBP · HIGH IMPACT · In 3 days</div></div><div class="cal-ev-val"><div class="cal-ev-fcast">2.8%</div><div class="cal-ev-prev">Prev: 3.0%</div></div></div>
+        <div class="cal-event"><div class="cal-dot" style="background:var(--gold)"></div><div class="cal-ev-info"><div class="cal-ev-name">Core PCE Price Index m/m</div><div class="cal-ev-meta">USD · MEDIUM · In 5 days</div></div><div class="cal-ev-val"><div class="cal-ev-fcast">0.3%</div><div class="cal-ev-prev">Prev: 0.3%</div></div></div>
+        <div class="cal-event"><div class="cal-dot" style="background:var(--red)"></div><div class="cal-ev-info"><div class="cal-ev-name">BOJ Policy Rate</div><div class="cal-ev-meta">JPY · HIGH IMPACT · In 6 days</div></div><div class="cal-ev-val"><div class="cal-ev-fcast">0.25%</div><div class="cal-ev-prev">Prev: 0.25%</div></div></div>
+      </div>
+    </div>
+
+    <!-- IN-APP PRICING -->
+    <div class="page" id="page-pricing-app">
+      <div class="page-hdr"><h2>UPGRADE YOUR <span>PLAN</span></h2><p>Unlock the full IFVG Academy experience.</p></div>
+      <div class="pricing-grid">
+        <div class="plan-card">
+          <div class="plan-badge free-b">🆓 Free Starter</div>
+          <div class="plan-price"><span>€</span>0</div>
+          <div class="plan-billing">Your current plan</div>
+          <div class="plan-divider"></div>
+          <div class="plan-features">
+            <div class="plan-feat yes"><div class="fi fi-yes">✓</div>Module 1 (6 videos)</div>
+            <div class="plan-feat yes"><div class="fi fi-yes">✓</div>2 free PDFs</div>
+            <div class="plan-feat"><div class="fi fi-no">✕</div>Full video library</div>
+            <div class="plan-feat"><div class="fi fi-no">✕</div>Premium PDFs</div>
+          </div>
+          <button class="btn-plan btn-free" disabled style="opacity:.4;cursor:not-allowed;">Current Plan</button>
+        </div>
+        <div class="plan-card featured">
+          <div class="plan-badge prem-b">⚡ Premium Monthly</div>
+          <div class="plan-price"><span>€</span>29<small>/mo</small></div>
+          <div class="plan-billing">Cancel anytime</div>
+          <div class="plan-divider"></div>
+          <div class="plan-features">
+            <div class="plan-feat yes"><div class="fi fi-yes">✓</div>All 6 modules (40+ videos)</div>
+            <div class="plan-feat yes"><div class="fi fi-yes">✓</div>Full PDF library</div>
+            <div class="plan-feat yes"><div class="fi fi-yes">✓</div>Community wins posting</div>
+            <div class="plan-feat yes"><div class="fi fi-yes">✓</div>Trade journal template</div>
+          </div>
+          <button class="btn-plan btn-prem" onclick="alert('Connect Stripe to activate payments!')">Upgrade to Premium →</button>
+        </div>
+        <div class="plan-card">
+          <div class="plan-badge unli-b">🏆 Unlimited Pro</div>
+          <div class="plan-price" style="color:var(--gold);"><span style="color:var(--gold);">€</span>149</div>
+          <div class="plan-billing">One-time · Lifetime</div>
+          <div class="plan-divider"></div>
+          <div class="plan-features">
+            <div class="plan-feat yes"><div class="fi fi-yes">✓</div>Everything in Premium</div>
+            <div class="plan-feat yes"><div class="fi fi-yes">✓</div>Advanced Modules 7 & 8</div>
+            <div class="plan-feat yes"><div class="fi fi-yes">✓</div>All future modules free</div>
+            <div class="plan-feat yes"><div class="fi fi-yes">✓</div>News bot & calendar</div>
+          </div>
+          <button class="btn-plan btn-unli" onclick="alert('Connect Stripe to activate payments!')">Get Lifetime Access →</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div><!-- /app -->
+
+<!-- ══════════════ AUTH MODAL ══════════════ -->
+<div class="overlay" id="authOverlay" onclick="closeOverlayClick(event,'authOverlay')">
   <div class="modal">
-    <button class="modal-close" onclick="closeModalDirect()">✕</button>
-    <div class="modal-logo">IFVG<span>.</span>ACADEMY</div>
-    <p class="modal-sub">Access your trading education portal</p>
-    <div class="modal-tabs">
-      <button class="tab-btn active" onclick="switchTab('login')">Sign In</button>
-      <button class="tab-btn" onclick="switchTab('register')">Register</button>
+    <button class="modal-x" onclick="closeOverlay('authOverlay')">✕</button>
+    <div class="m-logo">IFVG<span>.</span>ACADEMY</div>
+    <p class="m-sub">Access your trading education portal</p>
+    <div class="m-tabs">
+      <button class="m-tab on" onclick="switchTab('login')">Sign In</button>
+      <button class="m-tab" onclick="switchTab('register')">Register</button>
     </div>
-
-    <div id="loginForm" class="form-tab active">
-      <div class="form-group">
-        <label class="form-label">Email Address</label>
-        <input type="email" class="form-input" placeholder="trader@example.com" id="loginEmail">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Password</label>
-        <input type="password" class="form-input" placeholder="••••••••" id="loginPass">
-      </div>
+    <!-- LOGIN -->
+    <div class="m-form on" id="mLogin">
+      <div class="msg err" id="loginErr"></div>
+      <div class="fg"><label class="fl">Email</label><input type="email" class="fi" id="lEmail" placeholder="trader@example.com"></div>
+      <div class="fg"><label class="fl">Password</label><input type="password" class="fi" id="lPass" placeholder="••••••••"></div>
       <button class="btn-submit" onclick="doLogin()">Access Dashboard →</button>
-      <div class="modal-footer">
-        No account? <a href="#" onclick="switchTab('register')">Create one free</a>
-      </div>
+      <div class="m-foot">No account? <a href="#" onclick="switchTab('register');return false;">Create one free</a></div>
     </div>
-
-    <div id="registerForm" class="form-tab">
-      <div class="form-group">
-        <label class="form-label">Full Name</label>
-        <input type="text" class="form-input" placeholder="Your name" id="regName">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Email Address</label>
-        <input type="email" class="form-input" placeholder="trader@example.com" id="regEmail">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Create Password</label>
-        <input type="password" class="form-input" placeholder="Min. 8 characters" id="regPass">
-      </div>
-      <button class="btn-submit" onclick="doRegister()">Create Account Free →</button>
-      <div class="modal-footer">
-        Already have an account? <a href="#" onclick="switchTab('login')">Sign in</a>
-      </div>
+    <!-- REGISTER -->
+    <div class="m-form" id="mReg">
+      <div class="msg err" id="regErr"></div>
+      <div class="msg ok" id="regOk"></div>
+      <div class="fg"><label class="fl">Full Name</label><input type="text" class="fi" id="rName" placeholder="Your name"></div>
+      <div class="fg"><label class="fl">Email</label><input type="email" class="fi" id="rEmail" placeholder="trader@example.com"></div>
+      <div class="fg"><label class="fl">Password (min 8 chars)</label><input type="password" class="fi" id="rPass" placeholder="••••••••"></div>
+      <button class="btn-submit" onclick="doRegister()">Create Free Account →</button>
+      <div class="m-foot">Already have an account? <a href="#" onclick="switchTab('login');return false;">Sign in</a></div>
     </div>
   </div>
 </div>
 
 <!-- VIDEO MODAL -->
-<div class="video-modal-overlay" id="videoModal" onclick="closeVideoModal(event)">
-  <div class="video-modal-box">
-    <button class="video-modal-close" onclick="closeVideoModalDirect()">✕</button>
-    <div class="video-modal-title" id="videoModalTitle">Module Title</div>
-    <div class="video-modal-player">
-      <div class="vmp-icon">▶</div>
-      <div style="font-size:13px; z-index:1; position:relative; text-align:center; padding: 0 40px;">
-        Connect your video hosting (YouTube, Vimeo, Wistia) to embed your course videos here.<br>
-        <span style="color:var(--miami); margin-top:8px; display:block;">Your content will appear in this player.</span>
-      </div>
+<div class="overlay" id="vidOverlay" onclick="closeOverlayClick(event,'vidOverlay')">
+  <div class="modal vid-modal">
+    <button class="vid-modal-x" onclick="closeOverlay('vidOverlay')">✕</button>
+    <div class="vid-modal-title" id="vidTitle">Lesson Title</div>
+    <div class="vid-player">
+      <div class="vid-big-icon">▶</div>
+      <div class="vid-player-txt">Connect your video host (YouTube / Vimeo / Wistia)<br>and paste the embed URL in the database to display your lesson here.</div>
     </div>
   </div>
 </div>
 
-<!-- DASHBOARD -->
-<div id="dashboard">
-  <div class="dash-welcome">
-    <p style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:2px; color:var(--miami); margin-bottom:8px;">WELCOME BACK</p>
-    <h2>READY TO <span>TRADE</span> SMARTER?</h2>
-  </div>
-
-  <div class="dash-grid">
-    <div class="dash-card">
-      <div class="dash-card-icon">📹</div>
-      <div class="dash-card-value">3</div>
-      <div class="dash-card-label">Videos Completed</div>
+<!-- POST WIN MODAL -->
+<div class="overlay" id="winOverlay" onclick="closeOverlayClick(event,'winOverlay')">
+  <div class="modal post-modal">
+    <button class="modal-x" onclick="closeOverlay('winOverlay')">✕</button>
+    <div class="m-logo" style="font-size:20px;">Share Your <span>Win</span> 🏆</div>
+    <p class="m-sub" style="margin-bottom:20px;">Inspire the community with your trade.</p>
+    <div class="msg ok" id="winOk"></div>
+    <div class="fg"><label class="fl">Trade Title</label><input type="text" class="fi" id="wTitle" placeholder="e.g. NQ IFVG London KZ 1:6R"></div>
+    <div class="form-row">
+      <div class="fg"><label class="fl">Pair / Instrument</label><input type="text" class="fi" id="wPair" placeholder="EUR/USD"></div>
+      <div class="fg"><label class="fl">R:R Ratio</label><input type="text" class="fi" id="wRR" placeholder="e.g. 4.5"></div>
     </div>
-    <div class="dash-card">
-      <div class="dash-card-icon">🔥</div>
-      <div class="dash-card-value">7</div>
-      <div class="dash-card-label">Day Streak</div>
-    </div>
-    <div class="dash-card">
-      <div class="dash-card-icon">⚡</div>
-      <div class="dash-card-value">MOD 2</div>
-      <div class="dash-card-label">Currently On</div>
-    </div>
-  </div>
-
-  <div class="video-section">
-    <h3>CONTINUE LEARNING</h3>
-    <div class="video-grid">
-      <div class="video-card" onclick="openVideoModal('Intro to Price Delivery', false)">
-        <div class="video-thumb">
-          <div class="video-thumb-bg"></div>
-          <div class="video-play">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg>
-          </div>
-        </div>
-        <div class="video-body">
-          <div class="video-num">MODULE 01 · LESSON 01</div>
-          <div class="video-title">Intro to Price Delivery & Institutional Logic</div>
-          <div class="video-duration">⏱ 18:24</div>
-          <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
-        </div>
-      </div>
-      <div class="video-card" onclick="openVideoModal('Liquidity Explained', false)">
-        <div class="video-thumb">
-          <div class="video-thumb-bg"></div>
-          <div class="video-play">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg>
-          </div>
-        </div>
-        <div class="video-body">
-          <div class="video-num">MODULE 01 · LESSON 02</div>
-          <div class="video-title">Liquidity Explained: Buy-Sides, Sell-Sides & EQHs</div>
-          <div class="video-duration">⏱ 22:10</div>
-          <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
-        </div>
-      </div>
-      <div class="video-card" onclick="openVideoModal('What Is a Fair Value Gap?', false)">
-        <div class="video-thumb">
-          <div class="video-thumb-bg"></div>
-          <div class="video-play">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg>
-          </div>
-        </div>
-        <div class="video-body">
-          <div class="video-num">MODULE 01 · LESSON 03</div>
-          <div class="video-title">What Is a Fair Value Gap? The Foundation</div>
-          <div class="video-duration">⏱ 25:47</div>
-          <div class="progress-bar"><div class="progress-fill" style="width:65%"></div></div>
-        </div>
-      </div>
-      <div class="video-card" onclick="openVideoModal('Reading Displacement Candles', false)">
-        <div class="video-thumb">
-          <div class="video-thumb-bg"></div>
-          <div class="video-play">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg>
-          </div>
-        </div>
-        <div class="video-body">
-          <div class="video-num">MODULE 01 · LESSON 04</div>
-          <div class="video-title">Reading Displacement Candles & MSS</div>
-          <div class="video-duration">⏱ 19:58</div>
-          <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
-        </div>
-      </div>
-    </div>
+    <div class="fg"><label class="fl">Description</label><textarea class="textarea fi" id="wDesc" placeholder="Describe your setup and execution..."></textarea></div>
+    <button class="btn-submit" onclick="submitWin()">Post Win →</button>
   </div>
 </div>
 
 <script>
-  // CURSOR
-  const cursor = document.getElementById('cursor');
-  const ring = document.getElementById('cursorRing');
-  let mx = 0, my = 0, rx = 0, ry = 0;
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+/* ═══ CURSOR ═══════════════════════════════════════════════ */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function anim(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim);})();
+document.querySelectorAll('a,button,.course-card,.plan-card,.feat-item,.win-card,.pdf-card,.lesson-row,.recent-video').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';ring.style.width='48px';ring.style.height='48px';ring.style.opacity='.75';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';ring.style.width='32px';ring.style.height='32px';ring.style.opacity='.45';});
+});
+
+/* ═══ TICKER ════════════════════════════════════════════════ */
+const tickers=[
+  {s:'EUR/USD',p:'1.0892',c:'+0.14%',up:1},{s:'GBP/USD',p:'1.2741',c:'-0.09%',up:0},
+  {s:'NQ1!',p:'21,340',c:'+1.24%',up:1},{s:'ES1!',p:'5,812',c:'+0.87%',up:1},
+  {s:'XAU/USD',p:'2,648',c:'+0.31%',up:1},{s:'USD/JPY',p:'154.62',c:'-0.22%',up:0},
+  {s:'BTC/USD',p:'97,420',c:'+2.11%',up:1},{s:'USD/CAD',p:'1.3641',c:'+0.05%',up:1},
+  {s:'AUD/USD',p:'0.6520',c:'-0.18%',up:0},{s:'GBP/JPY',p:'197.82',c:'+0.44%',up:1},
+];
+const tt=document.getElementById('tickerTrack');
+[...tickers,...tickers].forEach(t=>{
+  const el=document.createElement('div');el.className='ticker-item';
+  el.innerHTML=`<span class="t-sym">${t.s}</span><span class="t-px">${t.p}</span><span class="${t.up?'t-up':'t-dn'}">${t.c}</span>`;
+  tt.appendChild(el);
+});
+
+/* ═══ CANDLE CHART ══════════════════════════════════════════ */
+const cdata=[
+  {o:60,h:85,l:50,c:75,b:1},{o:75,h:90,l:68,c:65,b:0},{o:65,h:80,l:55,c:78,b:1},
+  {o:78,h:92,l:70,c:70,b:0},{o:70,h:88,l:62,c:82,b:1},{o:82,h:95,l:74,c:72,b:0},
+  {o:72,h:86,l:65,c:84,b:1},{o:84,h:98,l:78,c:76,b:0},{o:76,h:94,l:68,c:90,b:1},
+  {o:90,h:105,l:82,c:80,b:0},{o:80,h:98,l:72,c:95,b:1},{o:95,h:110,l:88,c:88,b:0},
+  {o:88,h:105,l:80,c:102,b:1},{o:102,h:118,l:94,c:92,b:0},{o:92,h:108,l:84,c:106,b:1}
+];
+const cc=document.getElementById('candleChart');
+if(cc){
+  const MH=170,R=130;
+  cdata.forEach(c=>{
+    const w=document.createElement('div');w.className='cw '+(c.b?'bull':'bear');
+    const bH=Math.max(3,Math.abs(c.c-c.o)/R*MH),bB=(Math.min(c.o,c.c)-50)/R*MH;
+    const wB=(c.l-50)/R*MH,wT=(c.h-50)/R*MH;
+    w.innerHTML=`<div class="wick" style="bottom:${wB}px;height:${wT-wB}px;"></div><div class="cb" style="height:${bH}px;margin-bottom:${bB}px;"></div>`;
+    cc.appendChild(w);
   });
-  function animateCursor() {
-    rx += (mx - rx) * 0.12;
-    ry += (my - ry) * 0.12;
-    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-    requestAnimationFrame(animateCursor);
-  }
-  animateCursor();
-  document.querySelectorAll('a,button,.course-card,.video-card,.feature-item').forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      cursor.style.width = '20px'; cursor.style.height = '20px';
-      ring.style.width = '52px'; ring.style.height = '52px';
-      ring.style.opacity = '0.8';
-    });
-    el.addEventListener('mouseleave', () => {
-      cursor.style.width = '12px'; cursor.style.height = '12px';
-      ring.style.width = '36px'; ring.style.height = '36px';
-      ring.style.opacity = '0.5';
-    });
+}
+
+/* ═══ SCROLL REVEAL ═════════════════════════════════════════ */
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');}),{threshold:.08}).observe?
+  document.querySelectorAll('.reveal').forEach(r=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');}),{threshold:.08}).observe(r)):null;
+// simpler fallback
+const revEls=document.querySelectorAll('.reveal');
+const revObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');}),{threshold:.08});
+revEls.forEach(r=>revObs.observe(r));
+
+/* ═══ LOCAL "DATABASE" (mirrors MySQL schema) ═══════════════ */
+// In production replace with fetch('/api/...') calls to your PHP/Node backend
+const DB = {
+  users: JSON.parse(localStorage.getItem('ifvg_users')||'[]'),
+  save(){localStorage.setItem('ifvg_users',JSON.stringify(this.users));}
+};
+
+let currentUser = JSON.parse(sessionStorage.getItem('ifvg_session')||'null');
+
+/* ═══ AUTH ══════════════════════════════════════════════════ */
+function openModal(){document.getElementById('authOverlay').classList.add('open');}
+function closeOverlay(id){document.getElementById(id).classList.remove('open');}
+function closeOverlayClick(e,id){if(e.target===document.getElementById(id))closeOverlay(id);}
+function switchTab(t){
+  document.querySelectorAll('.m-tab').forEach((b,i)=>b.classList.toggle('on',(i===0&&t==='login')||(i===1&&t==='register')));
+  document.getElementById('mLogin').classList.toggle('on',t==='login');
+  document.getElementById('mReg').classList.toggle('on',t==='register');
+}
+function showMsg(id,text,show=true){const el=document.getElementById(id);el.textContent=text;el.style.display=show?'block':'none';}
+
+function hashPass(p){// Simple hash for demo — use bcrypt on server
+  let h=0;for(let i=0;i<p.length;i++){h=((h<<5)-h)+p.charCodeAt(i);h|=0;}return h.toString(36);
+}
+
+function doLogin(){
+  const email=document.getElementById('lEmail').value.trim().toLowerCase();
+  const pass=document.getElementById('lPass').value;
+  showMsg('loginErr','',false);
+  if(!email||!pass){showMsg('loginErr','Please fill in all fields.');return;}
+  const user=DB.users.find(u=>u.email===email&&u.passwordHash===hashPass(pass));
+  if(!user){showMsg('loginErr','Invalid email or password.');return;}
+  user.lastLogin=new Date().toISOString();DB.save();
+  sessionStorage.setItem('ifvg_session',JSON.stringify(user));
+  currentUser=user;
+  closeOverlay('authOverlay');
+  launchApp(user);
+}
+
+function doRegister(){
+  const name=document.getElementById('rName').value.trim();
+  const email=document.getElementById('rEmail').value.trim().toLowerCase();
+  const pass=document.getElementById('rPass').value;
+  showMsg('regErr','',false);showMsg('regOk','',false);
+  if(!name||!email||!pass){showMsg('regErr','Please fill in all fields.');return;}
+  if(pass.length<8){showMsg('regErr','Password must be at least 8 characters.');return;}
+  if(!/^[^@]+@[^@]+\.[^@]+$/.test(email)){showMsg('regErr','Please enter a valid email.');return;}
+  if(DB.users.find(u=>u.email===email)){showMsg('regErr','An account with this email already exists.');return;}
+  const user={id:Date.now(),name,email,passwordHash:hashPass(pass),plan:'free',planName:'FREE PLAN',streak:0,videosCompleted:0,created:new Date().toISOString(),lastLogin:new Date().toISOString()};
+  DB.users.push(user);DB.save();
+  sessionStorage.setItem('ifvg_session',JSON.stringify(user));
+  currentUser=user;
+  showMsg('regOk','Account created! Loading your dashboard...');
+  setTimeout(()=>{closeOverlay('authOverlay');launchApp(user);},900);
+}
+
+function launchApp(user){
+  document.getElementById('public-site').style.display='none';
+  document.getElementById('app').style.display='flex';
+  document.getElementById('sbAvatar').textContent=user.name.charAt(0).toUpperCase();
+  document.getElementById('sbName').textContent=user.name;
+  document.getElementById('sbPlan').textContent=user.planName||'FREE PLAN';
+  document.getElementById('dashName').textContent=user.name.toUpperCase();
+  document.getElementById('dcVideos').textContent=user.videosCompleted||0;
+  document.getElementById('dcStreak').textContent=user.streak||0;
+  buildVideos();buildPDFs();buildWins();
+  showPage('dashboard');
+  window.scrollTo(0,0);
+}
+
+function doLogout(){
+  sessionStorage.removeItem('ifvg_session');currentUser=null;
+  document.getElementById('app').style.display='none';
+  document.getElementById('public-site').style.display='block';
+  window.scrollTo(0,0);
+}
+
+/* ═══ PAGES ═════════════════════════════════════════════════ */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.sb-link').forEach(l=>l.classList.remove('active'));
+  const map={dashboard:0,videos:1,pdfs:2,wins:3,calendar:4,'pricing-app':5};
+  const links=document.querySelectorAll('.sb-link');
+  // find by content
+  links.forEach(l=>{
+    const txt=l.textContent.trim();
+    if((id==='dashboard'&&txt.includes('Dashboard'))||
+       (id==='videos'&&txt.includes('Video'))||
+       (id==='pdfs'&&txt.includes('PDF'))||
+       (id==='wins'&&txt.includes('Wins'))||
+       (id==='calendar'&&(txt.includes('Calendar')||txt.includes('Bot')))||
+       (id==='pricing-app'&&txt.includes('Upgrade')))
+      l.classList.add('active');
   });
+}
 
-  // TICKER
-  const tickers = [
-    {sym:'EUR/USD', price:'1.0892', chg:'+0.14%', up:true},
-    {sym:'GBP/USD', price:'1.2741', chg:'-0.09%', up:false},
-    {sym:'NQ1!', price:'21,340', chg:'+1.24%', up:true},
-    {sym:'ES1!', price:'5,812', chg:'+0.87%', up:true},
-    {sym:'XAU/USD', price:'2,648', chg:'+0.31%', up:true},
-    {sym:'USD/JPY', price:'154.62', chg:'-0.22%', up:false},
-    {sym:'BTC/USD', price:'97,420', chg:'+2.11%', up:true},
-    {sym:'USD/CAD', price:'1.3641', chg:'+0.05%', up:true},
-    {sym:'AUD/USD', price:'0.6520', chg:'-0.18%', up:false},
-    {sym:'GBP/JPY', price:'197.82', chg:'+0.44%', up:true},
-  ];
-  const track = document.getElementById('tickerTrack');
-  const all = [...tickers,...tickers];
-  all.forEach(t => {
-    const el = document.createElement('div');
-    el.className = 'ticker-item';
-    el.innerHTML = `<span class="ticker-sym">${t.sym}</span><span class="ticker-price">${t.price}</span><span class="${t.up?'ticker-up':'ticker-down'}">${t.chg}</span>`;
-    track.appendChild(el);
+/* ═══ VIDEO DATA ════════════════════════════════════════════ */
+const modules=[
+  {id:1,title:'Foundations of Price Delivery',level:'beginner',plan:'free',duration:'2h 30m',lessons:[
+    {id:1,title:'Intro to Price Delivery & Institutional Logic',dur:'18:24',done:true},
+    {id:2,title:'Liquidity Explained: Buy-Sides, Sell-Sides & EQHs',dur:'22:10',done:true},
+    {id:3,title:'What Is a Fair Value Gap?',dur:'25:47',done:false,pct:65},
+    {id:4,title:'Reading Displacement Candles & MSS',dur:'19:58',done:false},
+    {id:5,title:'Market Structure Basics',dur:'16:20',done:false},
+    {id:6,title:'Module 1 Summary & Quiz',dur:'9:00',done:false},
+  ]},
+  {id:2,title:'Fair Value Gap Deep Dive',level:'beginner',plan:'premium',duration:'3h 15m',lessons:[
+    {id:7,title:'Bullish vs Bearish FVG Formation',dur:'23:40',done:false},
+    {id:8,title:'Nested FVGs & Stacking Concepts',dur:'26:00',done:false},
+    {id:9,title:'Measuring FVG Depth & Validity',dur:'20:40',done:false},
+  ]},
+  {id:3,title:'The IFVG Setup — Full System',level:'intermediate',plan:'premium',duration:'4h 45m',lessons:[
+    {id:10,title:'What Makes an FVG Inverse?',dur:'28:00',done:false},
+    {id:11,title:'Entry Model: IFVG + MSS',dur:'30:20',done:false},
+    {id:12,title:'Stop Loss & Target Placement',dur:'24:00',done:false},
+    {id:13,title:'Live Chart IFVG Hunt',dur:'35:00',done:false},
+  ]},
+  {id:4,title:'Session Trading & Kill Zones',level:'intermediate',plan:'premium',duration:'3h 00m',lessons:[
+    {id:14,title:'London Session IFVG Setups',dur:'22:00',done:false},
+    {id:15,title:'NY Open Protocol',dur:'25:30',done:false},
+    {id:16,title:'Asia Accumulation Phase',dur:'18:00',done:false},
+  ]},
+  {id:5,title:'Liquidity & IFVG Confluence',level:'advanced',plan:'premium',duration:'4h 00m',lessons:[
+    {id:17,title:'External Liquidity Grabs',dur:'27:00',done:false},
+    {id:18,title:'Internal Range Trading with IFVG',dur:'30:00',done:false},
+  ]},
+  {id:6,title:'Full Trade Breakdown Library',level:'advanced',plan:'premium',duration:'6h 30m',lessons:[
+    {id:19,title:'NQ IFVG London — 1:6R',dur:'18:00',done:false},
+    {id:20,title:'EUR/USD NY Kill Zone — 1:4R',dur:'16:00',done:false},
+    {id:21,title:'GBP/JPY HTF Correlation — 1:8R',dur:'22:00',done:false},
+  ]},
+];
+
+function lvlClass(l){return l==='beginner'?'l-beg':l==='intermediate'?'l-int':'l-adv';}
+
+function buildVideos(){
+  const el=document.getElementById('videoModules');el.innerHTML='';
+  modules.forEach(m=>{
+    const locked=m.plan!=='free'&&(!currentUser||currentUser.plan==='free');
+    const done=m.lessons.filter(l=>l.done).length;
+    const block=document.createElement('div');block.className='module-block';
+    block.innerHTML=`
+      <div class="mod-header" onclick="toggleMod(this)">
+        <div>
+          <span class="c-level ${lvlClass(m.level)}" style="position:relative;top:0;left:0;display:inline-block;margin-right:10px;">${m.level}</span>
+          <span class="mod-title">${m.title}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span class="mod-meta">${done}/${m.lessons.length} · ${m.duration}</span>
+          ${locked?'<span style="font-size:14px;color:var(--muted)">🔒</span>':''}
+          <span class="mod-toggle">▾</span>
+        </div>
+      </div>
+      <div class="mod-lessons">
+        ${m.lessons.map((l,i)=>`
+          <div class="lesson-row ${locked?'locked':''}" onclick="${locked?'showPage(\'pricing-app\')':'openVideo(\''+l.title+'\')'}">
+            <span class="lr-num">${String(i+1).padStart(2,'0')}</span>
+            <div class="lr-done ${l.done?'done':''}">${l.done?'✓':''}</div>
+            <span class="lr-title">${l.title}</span>
+            <span class="lr-dur">${l.dur}</span>
+            ${locked?'<span class="lr-lock">🔒</span>':''}
+          </div>`).join('')}
+      </div>`;
+    el.appendChild(block);
   });
+}
 
-  // CANDLE CHART
-  const candles = [
-    {o:60,h:85,l:50,c:75,bull:true},{o:75,h:90,l:68,c:65,bull:false},
-    {o:65,h:80,l:55,c:78,bull:true},{o:78,h:92,l:70,c:70,bull:false},
-    {o:70,h:88,l:62,c:82,bull:true},{o:82,h:95,l:74,c:72,bull:false},
-    {o:72,h:86,l:65,c:84,bull:true},{o:84,h:98,l:78,c:76,bull:false},
-    {o:76,h:94,l:68,c:90,bull:true},{o:90,h:105,l:82,c:80,bull:false},
-    {o:80,h:98,l:72,c:95,bull:true},{o:95,h:110,l:88,c:88,bull:false},
-    {o:88,h:105,l:80,c:102,bull:true},{o:102,h:118,l:94,c:92,bull:false},
-    {o:92,h:108,l:84,c:106,bull:true}
-  ];
-  const container = document.getElementById('candleChart');
-  const maxH = 180;
-  const range = 130;
-  candles.forEach(c => {
-    const wrap = document.createElement('div');
-    wrap.className = 'candle-wrap ' + (c.bull ? 'bull' : 'bear');
-    const bodyH = Math.max(3, Math.abs(c.c - c.o) / range * maxH);
-    const bodyBot = (Math.min(c.o,c.c) - 50) / range * maxH;
-    const wickBot = (c.l - 50) / range * maxH;
-    const wickTop = (c.h - 50) / range * maxH;
-    wrap.innerHTML = `
-      <div class="wick" style="bottom:${wickBot}px; height:${wickTop-wickBot}px;"></div>
-      <div class="candle-body" style="height:${bodyH}px; margin-bottom:${bodyBot}px;"></div>
-    `;
-    container.appendChild(wrap);
+function toggleMod(hdr){
+  const lessons=hdr.nextElementSibling;
+  const tog=hdr.querySelector('.mod-toggle');
+  const open=lessons.style.display!=='none';
+  lessons.style.display=open?'none':'block';
+  tog.textContent=open?'▸':'▾';
+  tog.style.transform=open?'rotate(-90deg)':'';
+}
+
+/* ═══ PDF DATA ══════════════════════════════════════════════ */
+const pdfs=[
+  {title:'IFVG Cheat Sheet',desc:'One-page reference for spotting and trading the IFVG setup.',icon:'📋',plan:'free',size:'480 KB',url:'/pdfs/ifvg-cheatsheet.pdf'},
+  {title:'ICT Kill Zones Schedule',desc:'Exact session times for London, NY, and Asia kill zones.',icon:'🕐',plan:'free',size:'210 KB',url:'/pdfs/kill-zones-schedule.pdf'},
+  {title:'Liquidity Levels Workbook',desc:'Map buy-side and sell-side liquidity on your charts daily.',icon:'📝',plan:'premium',size:'890 KB',url:'/pdfs/liquidity-workbook.pdf'},
+  {title:'IFVG Trade Journal Template',desc:'Structured journal aligned with the IFVG model criteria.',icon:'📓',plan:'premium',size:'320 KB',url:'/pdfs/trade-journal.pdf'},
+  {title:'Full Model Blueprint',desc:'Complete 40-page guide covering the entire IFVG model.',icon:'📖',plan:'premium',size:'4.2 MB',url:'/pdfs/full-model-blueprint.pdf'},
+  {title:'Advanced Entry Checklist',desc:'15-point pre-trade checklist for IFVG + liquidity confluence.',icon:'✅',plan:'unlimited',size:'560 KB',url:'/pdfs/advanced-checklist.pdf'},
+];
+
+function buildPDFs(){
+  const el=document.getElementById('pdfGrid');el.innerHTML='';
+  pdfs.forEach(p=>{
+    const locked=(p.plan==='premium'||p.plan==='unlimited')&&(!currentUser||currentUser.plan==='free');
+    const div=document.createElement('div');
+    div.className='pdf-card'+(locked?' locked':'');
+    div.innerHTML=`
+      <div class="pdf-icon">${p.icon}</div>
+      <div class="pdf-title">${p.title}</div>
+      <div class="pdf-desc">${p.desc}</div>
+      <div class="pdf-meta">
+        <span>${p.size}</span>
+        ${locked
+          ?`<span class="pdf-locked-tag">🔒 ${p.plan==='unlimited'?'Pro':'Premium'}</span>`
+          :`<button class="pdf-dl" onclick="alert('PDF download: ${p.url}')">⬇ Download</button>`
+        }
+      </div>`;
+    el.appendChild(div);
   });
+}
 
-  // SCROLL REVEAL
-  const reveals = document.querySelectorAll('.reveal');
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
-  }, { threshold: 0.1 });
-  reveals.forEach(r => obs.observe(r));
+/* ═══ COMMUNITY WINS ════════════════════════════════════════ */
+const winsData=[
+  {user:'DemoTrader',pair:'NQ1!',title:'Perfect IFVG retest on NQ',desc:'Waited for IFVG after London open displacement. Price tapped zone and dropped 80 pts. Clean 1:6R.',pnl:'+4.20%',rr:'1:6R',likes:24,time:'2 days ago'},
+  {user:'FXPrecision',pair:'EUR/USD',title:'EUR/USD London Kill Zone',desc:'IFVG formed during NY pre-market, waited for London confirmation. Took 2.5R profit. Textbook setup.',pnl:'+2.50%',rr:'1:2.5R',likes:18,time:'3 days ago'},
+  {user:'ProTrader',pair:'GBP/JPY',title:'GBP/JPY 1:8R — Full IFVG',desc:'Combined IFVG with HTF PD array. Entered on 1M after MSS. Best trade of the month by far.',pnl:'+7.80%',rr:'1:8R',likes:41,time:'1 week ago'},
+  {user:'GoldHunter',pair:'XAU/USD',title:'Gold XAUUSD sniper entry',desc:'IFVG on 15M aligned with 4H FVG. News spike swept buy-side then IFVG mitigation confirmed.',pnl:'+5.10%',rr:'1:5R',likes:33,time:'1 week ago'},
+];
+let localWins=[...winsData];
 
-  // AUTH STATE
-  let loggedIn = false;
-  let userName = '';
-
-  // MODAL
-  function openModal() {
-    document.getElementById('loginModal').classList.add('active');
-  }
-  function closeModal(e) {
-    if(e.target === document.getElementById('loginModal')) closeModalDirect();
-  }
-  function closeModalDirect() {
-    document.getElementById('loginModal').classList.remove('active');
-  }
-  function switchTab(tab) {
-    document.querySelectorAll('.tab-btn').forEach((b,i) => {
-      b.classList.toggle('active', (i===0 && tab==='login') || (i===1 && tab==='register'));
-    });
-    document.getElementById('loginForm').classList.toggle('active', tab==='login');
-    document.getElementById('registerForm').classList.toggle('active', tab==='register');
-  }
-
-  function doLogin() {
-    const email = document.getElementById('loginEmail').value;
-    if(!email) { alert('Please enter your email.'); return; }
-    loggedIn = true;
-    userName = email.split('@')[0];
-    closeModalDirect();
-    showDashboard();
-  }
-  function doRegister() {
-    const name = document.getElementById('regName').value;
-    const email = document.getElementById('regEmail').value;
-    if(!name || !email) { alert('Please fill in all fields.'); return; }
-    loggedIn = true;
-    userName = name;
-    closeModalDirect();
-    showDashboard();
-  }
-
-  function showDashboard() {
-    document.getElementById('hero').style.display = 'none';
-    document.querySelector('.ticker-bar').style.display = 'none';
-    document.getElementById('model').style.display = 'none';
-    document.getElementById('courses').style.display = 'none';
-    const dash = document.getElementById('dashboard');
-    dash.classList.add('active');
-    dash.querySelector('.dash-welcome h2').innerHTML = `READY TO <span>${userName.toUpperCase()}</span>?`;
-    window.scrollTo(0,0);
-  }
-
-  function requireLogin() {
-    if(!loggedIn) {
-      openModal();
-    }
-  }
-
-  // VIDEO MODAL
-  function openVideoModal(title, locked) {
-    if(locked) { openModal(); return; }
-    document.getElementById('videoModalTitle').textContent = title;
-    document.getElementById('videoModal').classList.add('active');
-  }
-  function closeVideoModal(e) {
-    if(e.target === document.getElementById('videoModal')) closeVideoModalDirect();
-  }
-  function closeVideoModalDirect() {
-    document.getElementById('videoModal').classList.remove('active');
-  }
-
-  // Key close
-  document.addEventListener('keydown', e => {
-    if(e.key === 'Escape') {
-      closeModalDirect();
-      closeVideoModalDirect();
-    }
+function buildWins(){
+  const el=document.getElementById('winsGrid');el.innerHTML='';
+  localWins.forEach((w,i)=>{
+    const div=document.createElement('div');div.className='win-card';
+    div.innerHTML=`
+      <div class="win-header"><span class="win-pair">${w.pair}</span><span class="win-rr">${w.rr}</span></div>
+      <div class="win-title">${w.title}</div>
+      <div class="win-desc">${w.desc}</div>
+      <div class="win-footer">
+        <div><div class="win-pnl">${w.pnl}</div><div class="win-meta">by ${w.user} · ${w.time}</div></div>
+        <button class="win-like" onclick="likeWin(${i},this)">♡ ${w.likes}</button>
+      </div>`;
+    el.appendChild(div);
   });
+}
+
+function likeWin(i,btn){
+  localWins[i].likes++;
+  btn.textContent='♥ '+localWins[i].likes;
+  btn.style.color='var(--red)';btn.style.borderColor='var(--red)';
+}
+
+function openPostWin(){
+  if(!currentUser||currentUser.plan==='free'){
+    alert('Posting community wins requires a Premium or Unlimited plan. Upgrade to share your trades!');
+    showPage('pricing-app');return;
+  }
+  document.getElementById('winOverlay').classList.add('open');
+}
+
+function submitWin(){
+  const title=document.getElementById('wTitle').value.trim();
+  const pair=document.getElementById('wPair').value.trim();
+  const rr=document.getElementById('wRR').value.trim();
+  const desc=document.getElementById('wDesc').value.trim();
+  if(!title||!pair||!desc){alert('Please fill in the required fields.');return;}
+  localWins.unshift({user:currentUser.name,pair:pair.toUpperCase(),title,desc,pnl:'—',rr:rr?'1:'+rr+'R':'—',likes:0,time:'Just now'});
+  showMsg('winOk','Win posted successfully! 🏆');
+  setTimeout(()=>{closeOverlay('winOverlay');buildWins();document.getElementById('wTitle').value='';document.getElementById('wPair').value='';document.getElementById('wRR').value='';document.getElementById('wDesc').value='';showMsg('winOk','',false);},1000);
+}
+
+/* ═══ VIDEO ═════════════════════════════════════════════════ */
+function openVideo(title){
+  document.getElementById('vidTitle').textContent=title;
+  document.getElementById('vidOverlay').classList.add('open');
+}
+
+/* ═══ KEYBOARD ══════════════════════════════════════════════ */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    ['authOverlay','vidOverlay','winOverlay'].forEach(id=>closeOverlay(id));
+  }
+});
+
+/* ═══ AUTO LOGIN if session exists ═════════════════════════ */
+if(currentUser){
+  launchApp(currentUser);
+}
 </script>
 </body>
 </html>
